@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="60" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#294663">Encoding ablation: paired MAE change</text>
+<text x="70" y="96" font-family="Arial,sans-serif" font-size="20" fill="#6F6861">Each point compares held-out error on the same 70 test cases; bars show paired bootstrap 95% CI.</text>
+<line x1="520.0" y1="125" x2="520.0" y2="640" stroke="#E6E1DB" stroke-width="1"/>
+<text x="520.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">-0.004</text>
+<line x1="712.0" y1="125" x2="712.0" y2="640" stroke="#E6E1DB" stroke-width="1"/>
+<text x="712.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">-0.003</text>
+<line x1="904.0" y1="125" x2="904.0" y2="640" stroke="#E6E1DB" stroke-width="1"/>
+<text x="904.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">-0.002</text>
+<line x1="1096.0" y1="125" x2="1096.0" y2="640" stroke="#E6E1DB" stroke-width="1"/>
+<text x="1096.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">-0.001</text>
+<line x1="1288.0" y1="125" x2="1288.0" y2="640" stroke="#4A4238" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="1288.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">0.000</text>
+<line x1="1480.0" y1="125" x2="1480.0" y2="640" stroke="#E6E1DB" stroke-width="1"/>
+<text x="1480.0" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4A4238">0.001</text>
+<text x="500" y="176" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#4A4238">Position vs Binary</text>
+<line x1="914.8" y1="169" x2="1128.2" y2="169" stroke="#7A8B76" stroke-width="5" stroke-linecap="round"/>
+<line x1="914.8" y1="159" x2="914.8" y2="179" stroke="#7A8B76" stroke-width="3"/>
+<line x1="1128.2" y1="159" x2="1128.2" y2="179" stroke="#7A8B76" stroke-width="3"/>
+<circle cx="1023.0" cy="169" r="9" fill="#7A8B76" stroke="#ffffff" stroke-width="2"/>
+<text x="1502" y="176" font-family="Arial,sans-serif" font-size="17" fill="#4A4238">-0.00138</text>
+<text x="500" y="267" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#4A4238">Distance vs Binary</text>
+<line x1="858.7" y1="260" x2="1142.4" y2="260" stroke="#D2A36C" stroke-width="5" stroke-linecap="round"/>
+<line x1="858.7" y1="250" x2="858.7" y2="270" stroke="#D2A36C" stroke-width="3"/>
+<line x1="1142.4" y1="250" x2="1142.4" y2="270" stroke="#D2A36C" stroke-width="3"/>
+<circle cx="1008.3" cy="260" r="9" fill="#D2A36C" stroke="#ffffff" stroke-width="2"/>
+<text x="1502" y="267" font-family="Arial,sans-serif" font-size="17" fill="#4A4238">-0.00146</text>
+<text x="500" y="358" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#4A4238">Position + Distance vs Binary</text>
+<line x1="717.4" y1="351" x2="1022.1" y2="351" stroke="#B28768" stroke-width="5" stroke-linecap="round"/>
+<line x1="717.4" y1="341" x2="717.4" y2="361" stroke="#B28768" stroke-width="3"/>
+<line x1="1022.1" y1="341" x2="1022.1" y2="361" stroke="#B28768" stroke-width="3"/>
+<circle cx="874.8" cy="351" r="9" fill="#B28768" stroke="#ffffff" stroke-width="2"/>
+<text x="1502" y="358" font-family="Arial,sans-serif" font-size="17" fill="#4A4238">-0.00215</text>
+<text x="500" y="449" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#4A4238">Position + Distance + Order vs Binary</text>
+<line x1="621.2" y1="442" x2="928.4" y2="442" stroke="#9B8AB8" stroke-width="5" stroke-linecap="round"/>
+<line x1="621.2" y1="432" x2="621.2" y2="452" stroke="#9B8AB8" stroke-width="3"/>
+<line x1="928.4" y1="432" x2="928.4" y2="452" stroke="#9B8AB8" stroke-width="3"/>
+<circle cx="780.7" cy="442" r="9" fill="#9B8AB8" stroke="#ffffff" stroke-width="2"/>
+<text x="1502" y="449" font-family="Arial,sans-serif" font-size="17" fill="#4A4238">-0.00264</text>
+<text x="500" y="540" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#4A4238">Add Order to Position + Distance</text>
+<line x1="1115.2" y1="533" x2="1264.4" y2="533" stroke="#294663" stroke-width="5" stroke-linecap="round"/>
+<line x1="1115.2" y1="523" x2="1115.2" y2="543" stroke="#294663" stroke-width="3"/>
+<line x1="1264.4" y1="523" x2="1264.4" y2="543" stroke="#294663" stroke-width="3"/>
+<circle cx="1193.9" cy="533" r="9" fill="#294663" stroke="#ffffff" stroke-width="2"/>
+<text x="1502" y="540" font-family="Arial,sans-serif" font-size="17" fill="#4A4238">-0.00049</text>
+<line x1="520" y1="640" x2="1480" y2="640" stroke="#4A4238" stroke-width="2"/>
+<text x="1000.0" y="722" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#4A4238">Change in held-out seven-class probability MAE (negative = improvement)</text>
+<text x="70" y="710" font-family="Arial,sans-serif" font-size="17" fill="#6F6861">Added order reduces mean MAE on average, but the per-case effect is heterogeneous (31/70 cases improve).</text>
+</svg>

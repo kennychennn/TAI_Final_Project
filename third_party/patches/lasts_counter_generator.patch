@@ -1,0 +1,51 @@
+diff --git a/lasts/neighgen/counter_generator.py b/lasts/neighgen/counter_generator.py
+index d6376ca..0608240 100644
+--- a/lasts/neighgen/counter_generator.py
++++ b/lasts/neighgen/counter_generator.py
+@@ -318,17 +318,22 @@ class CounterGenerator(NeighborhoodGenerator):
+         if forced_balance_ratio is not None:
+             y = self.predictor.predict(Z)
+             y = 1 * (y == z_label)
+-            n_minority_instances = np.unique(y, return_counts=True)[1].min()
++            label_counts = np.bincount(y.astype(int), minlength=2)
++            minority_class = int(np.argmin(label_counts))
++            n_minority_instances = int(label_counts[minority_class])
+             if (n_minority_instances / n) < forced_balance_ratio:
+                 if verbose:
+                     print("Forced balancing neighborhood...", end=" ")
+                 n_desired_minority_instances = int(forced_balance_ratio * n)
+                 n_desired_majority_instances = n - n_desired_minority_instances
+-                minority_class = np.argmin(np.unique(y, return_counts=True)[1])
+                 sampling_strategy = (
+                     n_desired_minority_instances / n_desired_majority_instances
+                 )
+-                while n_minority_instances < n_desired_minority_instances:
++                attempts = 0
++                while (
++                    n_minority_instances < n_desired_minority_instances
++                    and attempts < 30
++                ):
+                     Z_ = vicinity_sampling(
+                         z=self.closest_counterexemplar_,
+                         n=n_batch,
+@@ -341,11 +346,17 @@ class CounterGenerator(NeighborhoodGenerator):
+                     )
+                     y_ = self.predictor.predict(Z_)
+                     y_ = 1 * (y_ == z_label)
+-                    n_minority_instances += np.unique(y_, return_counts=True)[1][
+-                        minority_class
+-                    ]
+                     Z = np.concatenate([Z, Z_])
+                     y = np.concatenate([y, y_])
++                    label_counts = np.bincount(y.astype(int), minlength=2)
++                    n_minority_instances = int(label_counts[minority_class])
++                    attempts += 1
++                if n_minority_instances == 0:
++                    raise ValueError(
++                        "Could not generate both target and non-target labels in the "
++                        "local neighborhood. Increase the sampling radius or choose a "
++                        "different instance."
++                    )
+                 rus = RandomUnderSampler(
+                     random_state=0, sampling_strategy=sampling_strategy
+                 )
