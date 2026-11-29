@@ -502,6 +502,13 @@ def main():
         "weight_regularizer": 0.01,
         "max_iter": 30,
     }
+    # LASTS uses this small classification-tree grid to choose a binary
+    # shapelet threshold. Bayesian search below tunes the evaluated regressors.
+    tree_grid = {
+        "min_samples_split": [0.01, 0.05],
+        "min_samples_leaf": [0.01, 0.05],
+        "max_depth": [2, 4, 6],
+    }
     for number, case in enumerate(selected_cases, start=1):
         case_index = case["case_index"]
         target_index = case["target_class_index"]

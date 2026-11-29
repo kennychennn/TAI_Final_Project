@@ -25,7 +25,8 @@ See [the current research progress](docs/progress.md) for the question, method, 
 ├── src/
 │   ├── run_original_lasts_pilot.py
 │   ├── run_multioutput_regression_pilot.py
-│   └── run_encoding_ablation.py
+│   ├── run_encoding_ablation.py
+│   └── compare_search_results.py
 ├── references/
 │   └── references.bib            # BibTeX references
 └── third_party/
@@ -86,14 +87,18 @@ Position records where the closest match begins, scaled to the valid start range
 - `results/pilot/multioutput_regression/`: seven-output regression-tree prototype result, fitted tree, predictions, and figure.
 - `results/encoding_ablation/encoding_ablation_result.json`: per-case metrics, aggregate MAE/MSE, paired differences, and bootstrap intervals.
 - `results/encoding_ablation/encoding_ablation_summary.csv`: compact five-arm summary.
+- `results/encoding_ablation/gridsearch_prior/`: preserved outputs from the earlier GridSearchCV run.
+- `results/encoding_ablation/search_method_comparison.csv` and `.json`: paired GridSearchCV-vs-TPE comparison, bootstrap intervals, and exact shared-data verification.
 - `results/encoding_ablation/encoding_ablation_mae.png` and `encoding_ablation_mse.svg`: mean held-out MAE and MSE plots; error bars show between-case standard deviation.
 - `results/encoding_ablation/encoding_ablation_paired_delta.svg`: paired MAE changes with 95% bootstrap confidence intervals.
 - `results/encoding_ablation/encoding_ablation_local_data.npz`: saved local series, black-box labels/probabilities, case IDs, and fit/held-out splits.
 - `results/logs/`: captured logs from the completed pilot runs.
 
-In the current stored ablation, per-case MSE was recovered from the saved RMSE as `MSE = RMSE^2`, which is numerically equivalent up to floating-point precision. The updated script computes MSE directly on future runs.
+The current `encoding_ablation_result.json` and summary table contain the completed TPE Bayesian-search run. The earlier GridSearchCV results are kept separately under `gridsearch_prior/`. Recreate the paired search-method summary with:
 
-The checked-in pilot and ablation result files were generated before the TPE search change, using GridSearchCV. Re-run the scripts before reporting results as Bayesian-search results; the saved numbers are retained as the prior run, not relabeled.
+```bash
+python src/compare_search_results.py
+```
 
 ## Third-party method provenance
 
