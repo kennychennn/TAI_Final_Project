@@ -1,468 +1,0 @@
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
-  warnings.warn(
-WARNING:absl:At this time, the v2.11+ optimizer `tf.keras.optimizers.Adam` runs slowly on M1/M2 Macs, please use the legacy Keras optimizer instead, located at `tf.keras.optimizers.legacy.Adam`.
-WARNING:absl:There is a known slowdown when using v2.11+ Keras optimizers on M1/M2 Macs. Falling back to the legacy Keras optimizer, i.e., `tf.keras.optimizers.legacy.Adam`.
-Epoch 1/25
-63/63 - 0s - loss: 1.3138 - accuracy: 0.5633 - val_loss: 1.6659 - val_accuracy: 0.4714 - 348ms/epoch - 6ms/step
-Epoch 2/25
-63/63 - 0s - loss: 1.0047 - accuracy: 0.6738 - val_loss: 1.5315 - val_accuracy: 0.5151 - 144ms/epoch - 2ms/step
-Epoch 3/25
-63/63 - 0s - loss: 0.8909 - accuracy: 0.6987 - val_loss: 1.4065 - val_accuracy: 0.6204 - 142ms/epoch - 2ms/step
-Epoch 4/25
-63/63 - 0s - loss: 0.8175 - accuracy: 0.7175 - val_loss: 1.2445 - val_accuracy: 0.6562 - 142ms/epoch - 2ms/step
-Epoch 5/25
-63/63 - 0s - loss: 0.7581 - accuracy: 0.7270 - val_loss: 1.0815 - val_accuracy: 0.6629 - 142ms/epoch - 2ms/step
-Epoch 6/25
-63/63 - 0s - loss: 0.7102 - accuracy: 0.7485 - val_loss: 0.9490 - val_accuracy: 0.6820 - 142ms/epoch - 2ms/step
-Epoch 7/25
-63/63 - 0s - loss: 0.6788 - accuracy: 0.7539 - val_loss: 0.8108 - val_accuracy: 0.7223 - 142ms/epoch - 2ms/step
-Epoch 8/25
-63/63 - 0s - loss: 0.6469 - accuracy: 0.7688 - val_loss: 0.7507 - val_accuracy: 0.7424 - 155ms/epoch - 2ms/step
-Epoch 9/25
-63/63 - 0s - loss: 0.6173 - accuracy: 0.7783 - val_loss: 0.6917 - val_accuracy: 0.7592 - 141ms/epoch - 2ms/step
-Epoch 10/25
-63/63 - 0s - loss: 0.5864 - accuracy: 0.7939 - val_loss: 0.6381 - val_accuracy: 0.7794 - 143ms/epoch - 2ms/step
-Epoch 11/25
-63/63 - 0s - loss: 0.5679 - accuracy: 0.8006 - val_loss: 0.5925 - val_accuracy: 0.7861 - 142ms/epoch - 2ms/step
-Epoch 12/25
-63/63 - 0s - loss: 0.5481 - accuracy: 0.8085 - val_loss: 0.5807 - val_accuracy: 0.8007 - 141ms/epoch - 2ms/step
-Epoch 13/25
-63/63 - 0s - loss: 0.5305 - accuracy: 0.8178 - val_loss: 0.5555 - val_accuracy: 0.7906 - 141ms/epoch - 2ms/step
-Epoch 14/25
-63/63 - 0s - loss: 0.5166 - accuracy: 0.8230 - val_loss: 0.5289 - val_accuracy: 0.8175 - 141ms/epoch - 2ms/step
-Epoch 15/25
-63/63 - 0s - loss: 0.5001 - accuracy: 0.8252 - val_loss: 0.5562 - val_accuracy: 0.7984 - 141ms/epoch - 2ms/step
-Epoch 16/25
-63/63 - 0s - loss: 0.4931 - accuracy: 0.8253 - val_loss: 0.5185 - val_accuracy: 0.8175 - 141ms/epoch - 2ms/step
-Epoch 17/25
-63/63 - 0s - loss: 0.4879 - accuracy: 0.8278 - val_loss: 0.5133 - val_accuracy: 0.8074 - 141ms/epoch - 2ms/step
-Epoch 18/25
-63/63 - 0s - loss: 0.4785 - accuracy: 0.8338 - val_loss: 0.4944 - val_accuracy: 0.8186 - 141ms/epoch - 2ms/step
-Epoch 19/25
-63/63 - 0s - loss: 0.4707 - accuracy: 0.8349 - val_loss: 0.4837 - val_accuracy: 0.8264 - 142ms/epoch - 2ms/step
-Epoch 20/25
-63/63 - 0s - loss: 0.4661 - accuracy: 0.8398 - val_loss: 0.5066 - val_accuracy: 0.8253 - 142ms/epoch - 2ms/step
-Epoch 21/25
-63/63 - 0s - loss: 0.4610 - accuracy: 0.8349 - val_loss: 0.4963 - val_accuracy: 0.8264 - 141ms/epoch - 2ms/step
-Epoch 22/25
-63/63 - 0s - loss: 0.4523 - accuracy: 0.8403 - val_loss: 0.4612 - val_accuracy: 0.8455 - 142ms/epoch - 2ms/step
-Epoch 23/25
-63/63 - 0s - loss: 0.4441 - accuracy: 0.8423 - val_loss: 0.4648 - val_accuracy: 0.8455 - 141ms/epoch - 2ms/step
-Epoch 24/25
-63/63 - 0s - loss: 0.4428 - accuracy: 0.8445 - val_loss: 0.4650 - val_accuracy: 0.8365 - 141ms/epoch - 2ms/step
-Epoch 25/25
-63/63 - 0s - loss: 0.4382 - accuracy: 0.8450 - val_loss: 0.4775 - val_accuracy: 0.8343 - 142ms/epoch - 2ms/step
-  1/241 [..............................] - ETA: 6s159/241 [==================>...........] - ETA: 0s241/241 [==============================] - 0s 310us/step
-WARNING:absl:At this time, the v2.11+ optimizer `tf.keras.optimizers.Adam` runs slowly on M1/M2 Macs, please use the legacy Keras optimizer instead, located at `tf.keras.optimizers.legacy.Adam`.
-Epoch 1/100
-63/63 - 1s - total_loss: 94.8995 - reconstruction_loss: 94.8679 - kl_loss: 0.0316 - val_total_loss: 94.4764 - val_reconstruction_loss: 94.4425 - val_kl_loss: 0.0339 - 623ms/epoch - 10ms/step
-Epoch 2/100
-63/63 - 0s - total_loss: 89.3415 - reconstruction_loss: 87.3983 - kl_loss: 1.9432 - val_total_loss: 82.1028 - val_reconstruction_loss: 78.0158 - val_kl_loss: 4.0869 - 262ms/epoch - 4ms/step
-Epoch 3/100
-63/63 - 0s - total_loss: 80.0611 - reconstruction_loss: 75.3974 - kl_loss: 4.6637 - val_total_loss: 76.5623 - val_reconstruction_loss: 70.7160 - val_kl_loss: 5.8463 - 259ms/epoch - 4ms/step
-Epoch 4/100
-63/63 - 0s - total_loss: 76.1649 - reconstruction_loss: 70.3403 - kl_loss: 5.8247 - val_total_loss: 73.7177 - val_reconstruction_loss: 67.3577 - val_kl_loss: 6.3600 - 260ms/epoch - 4ms/step
-Epoch 5/100
-63/63 - 0s - total_loss: 74.2653 - reconstruction_loss: 67.8639 - kl_loss: 6.4014 - val_total_loss: 72.4423 - val_reconstruction_loss: 65.0928 - val_kl_loss: 7.3495 - 258ms/epoch - 4ms/step
-Epoch 6/100
-63/63 - 0s - total_loss: 73.1162 - reconstruction_loss: 66.2090 - kl_loss: 6.9073 - val_total_loss: 71.2547 - val_reconstruction_loss: 64.0958 - val_kl_loss: 7.1589 - 258ms/epoch - 4ms/step
-Epoch 7/100
-63/63 - 0s - total_loss: 72.1231 - reconstruction_loss: 64.9072 - kl_loss: 7.2160 - val_total_loss: 70.2157 - val_reconstruction_loss: 62.4663 - val_kl_loss: 7.7494 - 258ms/epoch - 4ms/step
-Epoch 8/100
-63/63 - 0s - total_loss: 71.3147 - reconstruction_loss: 63.7782 - kl_loss: 7.5365 - val_total_loss: 69.6019 - val_reconstruction_loss: 61.8132 - val_kl_loss: 7.7886 - 259ms/epoch - 4ms/step
-Epoch 9/100
-63/63 - 0s - total_loss: 70.5349 - reconstruction_loss: 62.8492 - kl_loss: 7.6857 - val_total_loss: 69.3485 - val_reconstruction_loss: 61.3323 - val_kl_loss: 8.0162 - 259ms/epoch - 4ms/step
-Epoch 10/100
-63/63 - 0s - total_loss: 70.0600 - reconstruction_loss: 62.1133 - kl_loss: 7.9467 - val_total_loss: 68.6951 - val_reconstruction_loss: 60.5429 - val_kl_loss: 8.1522 - 260ms/epoch - 4ms/step
-Epoch 11/100
-63/63 - 0s - total_loss: 69.4833 - reconstruction_loss: 61.3735 - kl_loss: 8.1098 - val_total_loss: 68.3848 - val_reconstruction_loss: 60.0694 - val_kl_loss: 8.3153 - 260ms/epoch - 4ms/step
-Epoch 12/100
-63/63 - 0s - total_loss: 68.9634 - reconstruction_loss: 60.6490 - kl_loss: 8.3144 - val_total_loss: 67.7753 - val_reconstruction_loss: 58.9094 - val_kl_loss: 8.8659 - 260ms/epoch - 4ms/step
-Epoch 13/100
-63/63 - 0s - total_loss: 68.5831 - reconstruction_loss: 60.0675 - kl_loss: 8.5156 - val_total_loss: 67.1775 - val_reconstruction_loss: 58.3806 - val_kl_loss: 8.7970 - 260ms/epoch - 4ms/step
-Epoch 14/100
-63/63 - 0s - total_loss: 68.0149 - reconstruction_loss: 59.3504 - kl_loss: 8.6645 - val_total_loss: 66.9384 - val_reconstruction_loss: 58.1135 - val_kl_loss: 8.8249 - 260ms/epoch - 4ms/step
-Epoch 15/100
-63/63 - 0s - total_loss: 67.6139 - reconstruction_loss: 58.8252 - kl_loss: 8.7887 - val_total_loss: 66.2397 - val_reconstruction_loss: 57.0993 - val_kl_loss: 9.1404 - 259ms/epoch - 4ms/step
-Epoch 16/100
-63/63 - 0s - total_loss: 67.2512 - reconstruction_loss: 58.2422 - kl_loss: 9.0091 - val_total_loss: 65.7297 - val_reconstruction_loss: 56.0494 - val_kl_loss: 9.6804 - 259ms/epoch - 4ms/step
-Epoch 17/100
-63/63 - 0s - total_loss: 66.7945 - reconstruction_loss: 57.7472 - kl_loss: 9.0474 - val_total_loss: 65.1434 - val_reconstruction_loss: 55.5886 - val_kl_loss: 9.5549 - 260ms/epoch - 4ms/step
-Epoch 18/100
-63/63 - 0s - total_loss: 66.3427 - reconstruction_loss: 57.1482 - kl_loss: 9.1945 - val_total_loss: 64.7784 - val_reconstruction_loss: 55.0943 - val_kl_loss: 9.6841 - 262ms/epoch - 4ms/step
-Epoch 19/100
-63/63 - 0s - total_loss: 65.9774 - reconstruction_loss: 56.7892 - kl_loss: 9.1882 - val_total_loss: 64.3238 - val_reconstruction_loss: 54.5949 - val_kl_loss: 9.7288 - 261ms/epoch - 4ms/step
-Epoch 20/100
-63/63 - 0s - total_loss: 65.7085 - reconstruction_loss: 56.2728 - kl_loss: 9.4358 - val_total_loss: 64.2948 - val_reconstruction_loss: 54.4829 - val_kl_loss: 9.8119 - 260ms/epoch - 4ms/step
-Epoch 21/100
-63/63 - 0s - total_loss: 65.3021 - reconstruction_loss: 55.8627 - kl_loss: 9.4394 - val_total_loss: 63.7946 - val_reconstruction_loss: 53.9532 - val_kl_loss: 9.8414 - 261ms/epoch - 4ms/step
-Epoch 22/100
-63/63 - 0s - total_loss: 65.1006 - reconstruction_loss: 55.5844 - kl_loss: 9.5162 - val_total_loss: 63.5853 - val_reconstruction_loss: 54.1585 - val_kl_loss: 9.4268 - 275ms/epoch - 4ms/step
-Epoch 23/100
-63/63 - 0s - total_loss: 64.9210 - reconstruction_loss: 55.3800 - kl_loss: 9.5410 - val_total_loss: 63.4008 - val_reconstruction_loss: 53.9816 - val_kl_loss: 9.4192 - 260ms/epoch - 4ms/step
-Epoch 24/100
-63/63 - 0s - total_loss: 64.6713 - reconstruction_loss: 55.1438 - kl_loss: 9.5275 - val_total_loss: 63.2187 - val_reconstruction_loss: 53.4574 - val_kl_loss: 9.7613 - 261ms/epoch - 4ms/step
-Epoch 25/100
-63/63 - 0s - total_loss: 64.4034 - reconstruction_loss: 54.7929 - kl_loss: 9.6105 - val_total_loss: 62.8182 - val_reconstruction_loss: 52.8709 - val_kl_loss: 9.9473 - 260ms/epoch - 4ms/step
-Epoch 26/100
-63/63 - 0s - total_loss: 64.2153 - reconstruction_loss: 54.6080 - kl_loss: 9.6073 - val_total_loss: 62.7310 - val_reconstruction_loss: 52.4843 - val_kl_loss: 10.2466 - 261ms/epoch - 4ms/step
-Epoch 27/100
-63/63 - 0s - total_loss: 64.0727 - reconstruction_loss: 54.3948 - kl_loss: 9.6780 - val_total_loss: 62.6398 - val_reconstruction_loss: 53.0150 - val_kl_loss: 9.6248 - 260ms/epoch - 4ms/step
-Epoch 28/100
-63/63 - 0s - total_loss: 63.8246 - reconstruction_loss: 54.2050 - kl_loss: 9.6196 - val_total_loss: 62.4267 - val_reconstruction_loss: 52.4009 - val_kl_loss: 10.0258 - 261ms/epoch - 4ms/step
-Epoch 29/100
-63/63 - 0s - total_loss: 63.7197 - reconstruction_loss: 53.9776 - kl_loss: 9.7420 - val_total_loss: 62.1530 - val_reconstruction_loss: 52.6098 - val_kl_loss: 9.5432 - 261ms/epoch - 4ms/step
-Epoch 30/100
-63/63 - 0s - total_loss: 63.5601 - reconstruction_loss: 53.8659 - kl_loss: 9.6941 - val_total_loss: 62.0330 - val_reconstruction_loss: 52.1846 - val_kl_loss: 9.8484 - 260ms/epoch - 4ms/step
-Epoch 31/100
-63/63 - 0s - total_loss: 63.5318 - reconstruction_loss: 53.7170 - kl_loss: 9.8149 - val_total_loss: 62.2183 - val_reconstruction_loss: 52.8402 - val_kl_loss: 9.3781 - 260ms/epoch - 4ms/step
-Epoch 32/100
-63/63 - 0s - total_loss: 63.2457 - reconstruction_loss: 53.4512 - kl_loss: 9.7945 - val_total_loss: 61.8402 - val_reconstruction_loss: 52.3985 - val_kl_loss: 9.4417 - 261ms/epoch - 4ms/step
-Epoch 33/100
-63/63 - 0s - total_loss: 63.2580 - reconstruction_loss: 53.5160 - kl_loss: 9.7419 - val_total_loss: 61.8100 - val_reconstruction_loss: 52.2241 - val_kl_loss: 9.5858 - 261ms/epoch - 4ms/step
-Epoch 34/100
-63/63 - 0s - total_loss: 63.0819 - reconstruction_loss: 53.3393 - kl_loss: 9.7426 - val_total_loss: 61.6398 - val_reconstruction_loss: 51.5757 - val_kl_loss: 10.0641 - 261ms/epoch - 4ms/step
-Epoch 35/100
-63/63 - 0s - total_loss: 62.8613 - reconstruction_loss: 53.1001 - kl_loss: 9.7612 - val_total_loss: 61.8363 - val_reconstruction_loss: 51.9962 - val_kl_loss: 9.8401 - 260ms/epoch - 4ms/step
-Epoch 36/100
-63/63 - 0s - total_loss: 62.8936 - reconstruction_loss: 53.0490 - kl_loss: 9.8446 - val_total_loss: 61.4039 - val_reconstruction_loss: 51.1563 - val_kl_loss: 10.2476 - 260ms/epoch - 4ms/step
-Epoch 37/100
-63/63 - 0s - total_loss: 62.7601 - reconstruction_loss: 52.8894 - kl_loss: 9.8706 - val_total_loss: 61.2740 - val_reconstruction_loss: 51.1986 - val_kl_loss: 10.0754 - 262ms/epoch - 4ms/step
-Epoch 38/100
-63/63 - 0s - total_loss: 62.6772 - reconstruction_loss: 52.7874 - kl_loss: 9.8898 - val_total_loss: 61.2412 - val_reconstruction_loss: 51.2542 - val_kl_loss: 9.9870 - 273ms/epoch - 4ms/step
-Epoch 39/100
-63/63 - 0s - total_loss: 62.5131 - reconstruction_loss: 52.6157 - kl_loss: 9.8974 - val_total_loss: 61.3393 - val_reconstruction_loss: 51.4990 - val_kl_loss: 9.8403 - 262ms/epoch - 4ms/step
-Epoch 40/100
-63/63 - 0s - total_loss: 62.3951 - reconstruction_loss: 52.4539 - kl_loss: 9.9413 - val_total_loss: 61.8117 - val_reconstruction_loss: 51.8102 - val_kl_loss: 10.0015 - 261ms/epoch - 4ms/step
-Epoch 41/100
-63/63 - 0s - total_loss: 62.2222 - reconstruction_loss: 52.4070 - kl_loss: 9.8152 - val_total_loss: 60.8843 - val_reconstruction_loss: 51.2796 - val_kl_loss: 9.6047 - 262ms/epoch - 4ms/step
-Epoch 42/100
-63/63 - 0s - total_loss: 62.3486 - reconstruction_loss: 52.3518 - kl_loss: 9.9967 - val_total_loss: 60.9513 - val_reconstruction_loss: 50.6374 - val_kl_loss: 10.3139 - 261ms/epoch - 4ms/step
-Epoch 43/100
-63/63 - 0s - total_loss: 62.2145 - reconstruction_loss: 52.2718 - kl_loss: 9.9427 - val_total_loss: 60.9494 - val_reconstruction_loss: 51.1642 - val_kl_loss: 9.7852 - 261ms/epoch - 4ms/step
-Epoch 44/100
-63/63 - 0s - total_loss: 62.2098 - reconstruction_loss: 52.2523 - kl_loss: 9.9576 - val_total_loss: 60.6997 - val_reconstruction_loss: 50.4947 - val_kl_loss: 10.2050 - 261ms/epoch - 4ms/step
-Epoch 45/100
-63/63 - 0s - total_loss: 62.0426 - reconstruction_loss: 52.1025 - kl_loss: 9.9401 - val_total_loss: 61.0685 - val_reconstruction_loss: 51.0694 - val_kl_loss: 9.9991 - 261ms/epoch - 4ms/step
-Epoch 46/100
-63/63 - 0s - total_loss: 61.8904 - reconstruction_loss: 51.9036 - kl_loss: 9.9868 - val_total_loss: 60.4974 - val_reconstruction_loss: 50.5418 - val_kl_loss: 9.9556 - 261ms/epoch - 4ms/step
-Epoch 47/100
-63/63 - 0s - total_loss: 61.8109 - reconstruction_loss: 51.8208 - kl_loss: 9.9901 - val_total_loss: 60.4182 - val_reconstruction_loss: 50.3409 - val_kl_loss: 10.0774 - 261ms/epoch - 4ms/step
-Epoch 48/100
-63/63 - 0s - total_loss: 61.9285 - reconstruction_loss: 51.8237 - kl_loss: 10.1048 - val_total_loss: 60.5615 - val_reconstruction_loss: 50.6294 - val_kl_loss: 9.9321 - 261ms/epoch - 4ms/step
-Epoch 49/100
-63/63 - 0s - total_loss: 61.8040 - reconstruction_loss: 51.8311 - kl_loss: 9.9729 - val_total_loss: 60.8660 - val_reconstruction_loss: 50.6719 - val_kl_loss: 10.1942 - 261ms/epoch - 4ms/step
-Epoch 50/100
-63/63 - 0s - total_loss: 61.7493 - reconstruction_loss: 51.6554 - kl_loss: 10.0939 - val_total_loss: 60.5921 - val_reconstruction_loss: 50.3937 - val_kl_loss: 10.1984 - 261ms/epoch - 4ms/step
-Epoch 51/100
-63/63 - 0s - total_loss: 61.6490 - reconstruction_loss: 51.6510 - kl_loss: 9.9980 - val_total_loss: 60.4866 - val_reconstruction_loss: 50.0930 - val_kl_loss: 10.3936 - 260ms/epoch - 4ms/step
-Epoch 52/100
-63/63 - 0s - total_loss: 61.5750 - reconstruction_loss: 51.4229 - kl_loss: 10.1521 - val_total_loss: 60.3053 - val_reconstruction_loss: 50.2832 - val_kl_loss: 10.0221 - 262ms/epoch - 4ms/step
-Epoch 53/100
-63/63 - 0s - total_loss: 61.4968 - reconstruction_loss: 51.4637 - kl_loss: 10.0331 - val_total_loss: 60.2305 - val_reconstruction_loss: 49.7772 - val_kl_loss: 10.4533 - 261ms/epoch - 4ms/step
-Epoch 54/100
-63/63 - 0s - total_loss: 61.5007 - reconstruction_loss: 51.4278 - kl_loss: 10.0729 - val_total_loss: 60.5749 - val_reconstruction_loss: 50.5481 - val_kl_loss: 10.0268 - 261ms/epoch - 4ms/step
-Epoch 55/100
-63/63 - 0s - total_loss: 61.4483 - reconstruction_loss: 51.3991 - kl_loss: 10.0492 - val_total_loss: 60.3533 - val_reconstruction_loss: 50.0736 - val_kl_loss: 10.2797 - 261ms/epoch - 4ms/step
-Epoch 56/100
-63/63 - 0s - total_loss: 61.3912 - reconstruction_loss: 51.2814 - kl_loss: 10.1097 - val_total_loss: 60.5116 - val_reconstruction_loss: 50.6577 - val_kl_loss: 9.8539 - 262ms/epoch - 4ms/step
-Epoch 57/100
-63/63 - 0s - total_loss: 61.3123 - reconstruction_loss: 51.2663 - kl_loss: 10.0460 - val_total_loss: 60.1591 - val_reconstruction_loss: 49.6566 - val_kl_loss: 10.5025 - 262ms/epoch - 4ms/step
-Epoch 58/100
-63/63 - 0s - total_loss: 61.3364 - reconstruction_loss: 51.2026 - kl_loss: 10.1338 - val_total_loss: 60.0413 - val_reconstruction_loss: 49.9363 - val_kl_loss: 10.1050 - 262ms/epoch - 4ms/step
-Epoch 59/100
-63/63 - 0s - total_loss: 61.1610 - reconstruction_loss: 51.0359 - kl_loss: 10.1251 - val_total_loss: 59.6948 - val_reconstruction_loss: 49.5500 - val_kl_loss: 10.1448 - 262ms/epoch - 4ms/step
-Epoch 60/100
-63/63 - 0s - total_loss: 61.1688 - reconstruction_loss: 51.0314 - kl_loss: 10.1374 - val_total_loss: 60.1219 - val_reconstruction_loss: 49.9348 - val_kl_loss: 10.1871 - 262ms/epoch - 4ms/step
-Epoch 61/100
-63/63 - 0s - total_loss: 61.1792 - reconstruction_loss: 50.9999 - kl_loss: 10.1793 - val_total_loss: 60.0967 - val_reconstruction_loss: 49.4400 - val_kl_loss: 10.6566 - 274ms/epoch - 4ms/step
-Epoch 62/100
-63/63 - 0s - total_loss: 61.1035 - reconstruction_loss: 50.8954 - kl_loss: 10.2081 - val_total_loss: 60.0954 - val_reconstruction_loss: 49.6754 - val_kl_loss: 10.4199 - 261ms/epoch - 4ms/step
-Epoch 63/100
-63/63 - 0s - total_loss: 61.0585 - reconstruction_loss: 50.8936 - kl_loss: 10.1649 - val_total_loss: 59.9577 - val_reconstruction_loss: 49.3881 - val_kl_loss: 10.5696 - 261ms/epoch - 4ms/step
-Epoch 64/100
-63/63 - 0s - total_loss: 61.0919 - reconstruction_loss: 50.9642 - kl_loss: 10.1278 - val_total_loss: 60.1455 - val_reconstruction_loss: 49.6352 - val_kl_loss: 10.5103 - 261ms/epoch - 4ms/step
-Epoch 65/100
-63/63 - 0s - total_loss: 61.0073 - reconstruction_loss: 50.7864 - kl_loss: 10.2208 - val_total_loss: 60.3767 - val_reconstruction_loss: 50.0389 - val_kl_loss: 10.3378 - 261ms/epoch - 4ms/step
-Epoch 66/100
-63/63 - 0s - total_loss: 60.9870 - reconstruction_loss: 50.8538 - kl_loss: 10.1332 - val_total_loss: 60.0583 - val_reconstruction_loss: 49.6512 - val_kl_loss: 10.4071 - 260ms/epoch - 4ms/step
-Epoch 67/100
-63/63 - 0s - total_loss: 60.9219 - reconstruction_loss: 50.6257 - kl_loss: 10.2962 - val_total_loss: 60.0595 - val_reconstruction_loss: 49.6824 - val_kl_loss: 10.3771 - 261ms/epoch - 4ms/step
-Epoch 68/100
-63/63 - 0s - total_loss: 60.8696 - reconstruction_loss: 50.6896 - kl_loss: 10.1800 - val_total_loss: 60.0559 - val_reconstruction_loss: 49.7958 - val_kl_loss: 10.2600 - 261ms/epoch - 4ms/step
-Epoch 69/100
-63/63 - 0s - total_loss: 60.8609 - reconstruction_loss: 50.6345 - kl_loss: 10.2264 - val_total_loss: 59.5878 - val_reconstruction_loss: 49.3305 - val_kl_loss: 10.2573 - 262ms/epoch - 4ms/step
-Epoch 70/100
-63/63 - 0s - total_loss: 60.8132 - reconstruction_loss: 50.5665 - kl_loss: 10.2467 - val_total_loss: 59.9568 - val_reconstruction_loss: 49.5029 - val_kl_loss: 10.4539 - 260ms/epoch - 4ms/step
-Epoch 71/100
-63/63 - 0s - total_loss: 60.6914 - reconstruction_loss: 50.4361 - kl_loss: 10.2553 - val_total_loss: 59.8548 - val_reconstruction_loss: 49.4630 - val_kl_loss: 10.3918 - 259ms/epoch - 4ms/step
-Epoch 72/100
-63/63 - 0s - total_loss: 60.6443 - reconstruction_loss: 50.4187 - kl_loss: 10.2256 - val_total_loss: 59.9955 - val_reconstruction_loss: 49.8014 - val_kl_loss: 10.1942 - 261ms/epoch - 4ms/step
-Epoch 73/100
-63/63 - 0s - total_loss: 60.6800 - reconstruction_loss: 50.4393 - kl_loss: 10.2408 - val_total_loss: 59.9868 - val_reconstruction_loss: 49.9729 - val_kl_loss: 10.0140 - 262ms/epoch - 4ms/step
-Epoch 74/100
-63/63 - 0s - total_loss: 60.5990 - reconstruction_loss: 50.3619 - kl_loss: 10.2371 - val_total_loss: 59.7958 - val_reconstruction_loss: 49.0276 - val_kl_loss: 10.7682 - 262ms/epoch - 4ms/step
-Epoch 75/100
-63/63 - 0s - total_loss: 60.5922 - reconstruction_loss: 50.3319 - kl_loss: 10.2602 - val_total_loss: 59.9050 - val_reconstruction_loss: 49.9529 - val_kl_loss: 9.9520 - 263ms/epoch - 4ms/step
-Epoch 76/100
-63/63 - 0s - total_loss: 60.5948 - reconstruction_loss: 50.3515 - kl_loss: 10.2433 - val_total_loss: 59.9995 - val_reconstruction_loss: 49.6706 - val_kl_loss: 10.3289 - 261ms/epoch - 4ms/step
-Epoch 77/100
-63/63 - 0s - total_loss: 60.6014 - reconstruction_loss: 50.2864 - kl_loss: 10.3150 - val_total_loss: 59.4196 - val_reconstruction_loss: 48.6201 - val_kl_loss: 10.7995 - 262ms/epoch - 4ms/step
-Epoch 78/100
-63/63 - 0s - total_loss: 60.5014 - reconstruction_loss: 50.2388 - kl_loss: 10.2625 - val_total_loss: 59.4639 - val_reconstruction_loss: 49.2087 - val_kl_loss: 10.2552 - 261ms/epoch - 4ms/step
-Epoch 79/100
-63/63 - 0s - total_loss: 60.5309 - reconstruction_loss: 50.2395 - kl_loss: 10.2914 - val_total_loss: 59.4554 - val_reconstruction_loss: 49.7977 - val_kl_loss: 9.6577 - 261ms/epoch - 4ms/step
-Epoch 80/100
-63/63 - 0s - total_loss: 60.4685 - reconstruction_loss: 50.1982 - kl_loss: 10.2702 - val_total_loss: 59.6796 - val_reconstruction_loss: 48.5326 - val_kl_loss: 11.1470 - 261ms/epoch - 4ms/step
-Epoch 81/100
-63/63 - 0s - total_loss: 60.4776 - reconstruction_loss: 50.1784 - kl_loss: 10.2993 - val_total_loss: 59.3782 - val_reconstruction_loss: 49.1709 - val_kl_loss: 10.2073 - 262ms/epoch - 4ms/step
-Epoch 82/100
-63/63 - 0s - total_loss: 60.3534 - reconstruction_loss: 50.1085 - kl_loss: 10.2449 - val_total_loss: 59.3733 - val_reconstruction_loss: 48.9782 - val_kl_loss: 10.3951 - 260ms/epoch - 4ms/step
-Epoch 83/100
-63/63 - 0s - total_loss: 60.4395 - reconstruction_loss: 50.1488 - kl_loss: 10.2908 - val_total_loss: 59.5677 - val_reconstruction_loss: 49.6153 - val_kl_loss: 9.9524 - 262ms/epoch - 4ms/step
-Epoch 84/100
-63/63 - 0s - total_loss: 60.2938 - reconstruction_loss: 49.9869 - kl_loss: 10.3069 - val_total_loss: 59.7494 - val_reconstruction_loss: 49.0766 - val_kl_loss: 10.6728 - 272ms/epoch - 4ms/step
-Epoch 85/100
-63/63 - 0s - total_loss: 60.3108 - reconstruction_loss: 50.0358 - kl_loss: 10.2750 - val_total_loss: 59.2488 - val_reconstruction_loss: 48.8684 - val_kl_loss: 10.3804 - 261ms/epoch - 4ms/step
-Epoch 86/100
-63/63 - 0s - total_loss: 60.1654 - reconstruction_loss: 49.8653 - kl_loss: 10.3001 - val_total_loss: 59.6002 - val_reconstruction_loss: 49.0546 - val_kl_loss: 10.5456 - 260ms/epoch - 4ms/step
-Epoch 87/100
-63/63 - 0s - total_loss: 60.3027 - reconstruction_loss: 49.9970 - kl_loss: 10.3057 - val_total_loss: 59.5281 - val_reconstruction_loss: 48.7442 - val_kl_loss: 10.7839 - 260ms/epoch - 4ms/step
-Epoch 88/100
-63/63 - 0s - total_loss: 60.2820 - reconstruction_loss: 49.8988 - kl_loss: 10.3832 - val_total_loss: 59.5651 - val_reconstruction_loss: 49.5976 - val_kl_loss: 9.9675 - 260ms/epoch - 4ms/step
-Epoch 89/100
-63/63 - 0s - total_loss: 60.1347 - reconstruction_loss: 49.8554 - kl_loss: 10.2793 - val_total_loss: 59.4273 - val_reconstruction_loss: 49.0694 - val_kl_loss: 10.3579 - 259ms/epoch - 4ms/step
-Epoch 90/100
-63/63 - 0s - total_loss: 60.1228 - reconstruction_loss: 49.8203 - kl_loss: 10.3026 - val_total_loss: 59.4336 - val_reconstruction_loss: 49.2750 - val_kl_loss: 10.1585 - 260ms/epoch - 4ms/step
-Epoch 91/100
-63/63 - 0s - total_loss: 60.1808 - reconstruction_loss: 49.8287 - kl_loss: 10.3521 - val_total_loss: 59.6824 - val_reconstruction_loss: 49.0517 - val_kl_loss: 10.6307 - 261ms/epoch - 4ms/step
-Epoch 92/100
-63/63 - 0s - total_loss: 60.1465 - reconstruction_loss: 49.7764 - kl_loss: 10.3701 - val_total_loss: 59.0544 - val_reconstruction_loss: 48.6915 - val_kl_loss: 10.3629 - 261ms/epoch - 4ms/step
-Epoch 93/100
-63/63 - 0s - total_loss: 60.0275 - reconstruction_loss: 49.6984 - kl_loss: 10.3291 - val_total_loss: 59.3156 - val_reconstruction_loss: 48.5989 - val_kl_loss: 10.7167 - 260ms/epoch - 4ms/step
-Epoch 94/100
-63/63 - 0s - total_loss: 60.0243 - reconstruction_loss: 49.6584 - kl_loss: 10.3659 - val_total_loss: 59.6050 - val_reconstruction_loss: 49.2831 - val_kl_loss: 10.3219 - 261ms/epoch - 4ms/step
-Epoch 95/100
-63/63 - 0s - total_loss: 59.9842 - reconstruction_loss: 49.6813 - kl_loss: 10.3029 - val_total_loss: 59.3422 - val_reconstruction_loss: 49.0579 - val_kl_loss: 10.2844 - 260ms/epoch - 4ms/step
-Epoch 96/100
-63/63 - 0s - total_loss: 60.0119 - reconstruction_loss: 49.6838 - kl_loss: 10.3281 - val_total_loss: 59.1525 - val_reconstruction_loss: 48.7399 - val_kl_loss: 10.4126 - 262ms/epoch - 4ms/step
-Epoch 97/100
-63/63 - 0s - total_loss: 59.9920 - reconstruction_loss: 49.6221 - kl_loss: 10.3699 - val_total_loss: 59.2107 - val_reconstruction_loss: 48.5596 - val_kl_loss: 10.6511 - 261ms/epoch - 4ms/step
-Epoch 98/100
-63/63 - 0s - total_loss: 59.9352 - reconstruction_loss: 49.5754 - kl_loss: 10.3598 - val_total_loss: 59.0446 - val_reconstruction_loss: 48.9275 - val_kl_loss: 10.1171 - 262ms/epoch - 4ms/step
-Epoch 99/100
-63/63 - 0s - total_loss: 59.9103 - reconstruction_loss: 49.5460 - kl_loss: 10.3643 - val_total_loss: 59.4937 - val_reconstruction_loss: 48.3284 - val_kl_loss: 11.1653 - 261ms/epoch - 4ms/step
-Epoch 100/100
-63/63 - 0s - total_loss: 59.9354 - reconstruction_loss: 49.5352 - kl_loss: 10.4002 - val_total_loss: 59.2962 - val_reconstruction_loss: 48.3444 - val_kl_loss: 10.9518 - 261ms/epoch - 4ms/step
-  1/252 [..............................] - ETA: 7s134/252 [==============>...............] - ETA: 0s252/252 [==============================] - 0s 362us/step
-VAE reconstruction MSE: 0.5111 (zero baseline: 0.9896)
-  1/241 [..............................] - ETA: 1s166/241 [===================>..........] - ETA: 0s241/241 [==============================] - 0s 304us/step
-  1/241 [..............................] - ETA: 0s167/241 [===================>..........] - ETA: 0s241/241 [==============================] - 0s 301us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 335us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 384us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 310us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 3ms/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 369us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 370us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 293us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 3ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 344us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 377us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 296us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 3ms/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 369us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 376us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 309us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 347us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 381us/step
-1/4 [======>.......................] - ETA: 0s4/4 [==============================] - 0s 298us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-Selected test case 135: true/predicted class 4/4; VAE reconstruction preserves class.
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 3ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 4ms/step
-Binary sampling search: gaussian_matched
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 414us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 315us/step
-   Testing threshold value: 4.0
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 402us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 308us/step
-   Testing threshold value: 2.0
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 312us/step
-   Testing threshold value: 1.0
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 410us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 312us/step
-   Testing threshold value: 0.5
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 409us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 301us/step
-   Testing threshold value: 0.25
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 417us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 300us/step
-   Testing threshold value: 0.125
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 399us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 315us/step
-   Testing threshold value: 0.0625
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 417us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 313us/step
-   Testing threshold value: 0.03125
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 399us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 311us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 411us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 306us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 401us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 305us/step
-   Testing threshold value: 0.015625
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 421us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 314us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 409us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 307us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 401us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 303us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 409us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 306us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 400us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 305us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 416us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 311us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 300us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 401us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 310us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 416us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 307us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 303us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 418us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 299us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 402us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 302us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 418us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 313us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 302us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 413us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 305us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 411us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 308us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 318us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 412us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 307us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 400us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 303us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 411us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 299us/step
-   Best threshold found: 0.03125
-   Final counterfactual search... (this could take a while)   1/313 [..............................] - ETA: 1s125/313 [==========>...................] - ETA: 0s249/313 [======================>.......] - ETA: 0s313/313 [==============================] - 0s 403us/step
-  1/313 [..............................] - ETA: 1s167/313 [===============>..............] - ETA: 0s313/313 [==============================] - 0s 301us/step
-Done!
-
-Sampling --> gaussian_matched
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 417us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 305us/step
-Forced balancing neighborhood...  1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 403us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 302us/step
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/base.py:493: FutureWarning: `BaseEstimator._check_feature_names` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_feature_names` instead.
-  warnings.warn(
-Done!
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 404us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 413us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 313us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 405us/step
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 311us/step
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/tslearn/shapelets/shapelets.py:354: FutureWarning: The default value for 'scale' is set to False in version 0.4 to ensure backward compatibility, but is likely to change in a future version.
-  warnings.warn("The default value for 'scale' is set to False "
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-Local target-vs-rest label counts: [250, 250]
-1/5 [=====>........................] - ETA: 0s5/5 [==============================] - 0s 387us/step
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
- 1/16 [>.............................] - ETA: 0s16/16 [==============================] - 0s 350us/step
-1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 18ms/step
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-/Users/ycchen/Documents/Codex/2026-11-10/referenced-chatgpt-conversation-this-is-an/work/electricdevices_lasts/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
-  warnings.warn(
-{
-  "status": "completed",
-  "dataset": "ElectricDevices",
-  "official_train_size": 8926,
-  "official_test_size": 7711,
-  "time_steps": 96,
-  "number_of_classes": 7,
-  "class_labels": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-  ],
-  "cnn_test_accuracy": 0.6816236545195176,
-  "pilot_test_case_index": 135,
-  "true_class": 4,
-  "cnn_predicted_class": 4,
-  "target_class_index": 3,
-  "cnn_probabilities_by_class_order": [
-    0.04617054760456085,
-    0.00320948357693851,
-    0.239218607544899,
-    0.292103111743927,
-    0.03538493067026138,
-    0.28304657340049744,
-    0.10086677223443985
-  ],
-  "local_sample_budget": 500,
-  "search_sample_budget": 10000,
-  "latent_dimension": 8,
-  "vae_train_reconstruction_mse": 0.5111366510391235,
-  "vae_zero_baseline_mse": 0.9895831942558289,
-  "seed": 17,
-  "lasts_surrogate_label_mode": "target class vs. rest",
-  "counterfactual_search_threshold": 0.03125,
-  "vae_reconstruction_objective": "sum squared error over sequence + KL divergence",
-  "local_target_rest_counts": [
-    250,
-    250
-  ],
-  "local_fit_size": 350,
-  "local_holdout_size": 150,
-  "heldout_target_rest_accuracy": 0.62,
-  "heldout_target_rest_f1": 0.5581395348837209,
-  "heldout_target_probability_mae": 0.09586230839853509,
-  "surrogate_tree_depth": 4,
-  "surrogate_tree_leaves": 14,
-  "shapelet_count": 8,
-  "shapelet_threshold": 0.004104190273210406,
-  "lasts_explanation": "factual_rule: { 6 is not-contained } --> { Class 4 }\ncounterfactual_rule: { 6 is contained, 2 is not-contained } --> { not Class 4 }",
-  "runtime_seconds": 4.350522994995117,
-  "note": "Single-case feasibility pilot using the original LASTS binary shapelet-tree surrogate. This is not the proposed multiclass regression-tree or position/distance extension; one case is insufficient for a comparative conclusion."
-}

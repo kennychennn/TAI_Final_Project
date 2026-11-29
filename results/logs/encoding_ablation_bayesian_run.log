@@ -132,8 +132,8 @@ Completed 2/70: test index 452, source class 1 / target class 4, Binary MAE 0.03
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x17f276d30> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
-WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x17f276d30> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x15c471e50> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x15c471e50> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
@@ -155,8 +155,8 @@ Completed 3/70: test index 6233, source class 1 / target class 4, Binary MAE 0.0
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x3001348b0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
-WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x3001348b0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x15cebf820> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 13 calls to <function Model.make_predict_function.<locals>.predict_function at 0x15cebf820> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
@@ -203,7 +203,7 @@ Completed 5/70: test index 5975, source class 1 / target class 4, Binary MAE 0.0
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 6/70: test index 6112, source class 1 / target class 5, Binary MAE 0.0314
+Completed 6/70: test index 6112, source class 1 / target class 5, Binary MAE 0.0331
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -392,7 +392,7 @@ Completed 14/70: test index 5952, source class 2 / target class 4, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 15/70: test index 2338, source class 2 / target class 5, Binary MAE 0.0390
+Completed 15/70: test index 2338, source class 2 / target class 5, Binary MAE 0.0391
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -602,7 +602,7 @@ Completed 24/70: test index 7421, source class 3 / target class 4, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 25/70: test index 6436, source class 3 / target class 4, Binary MAE 0.0389
+Completed 25/70: test index 6436, source class 3 / target class 4, Binary MAE 0.0370
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -686,7 +686,7 @@ Completed 28/70: test index 5310, source class 3 / target class 7, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 29/70: test index 2931, source class 3 / target class 4, Binary MAE 0.0422
+Completed 29/70: test index 2931, source class 3 / target class 4, Binary MAE 0.0386
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -1022,7 +1022,7 @@ Completed 44/70: test index 1860, source class 5 / target class 5, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 45/70: test index 601, source class 5 / target class 5, Binary MAE 0.0236
+Completed 45/70: test index 601, source class 5 / target class 5, Binary MAE 0.0258
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -1379,7 +1379,7 @@ Completed 61/70: test index 5461, source class 7 / target class 5, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 62/70: test index 5472, source class 7 / target class 5, Binary MAE 0.0237
+Completed 62/70: test index 5472, source class 7 / target class 5, Binary MAE 0.0259
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -1505,7 +1505,7 @@ Completed 67/70: test index 1684, source class 7 / target class 4, Binary MAE 0.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
-Completed 68/70: test index 1702, source class 7 / target class 4, Binary MAE 0.0344
+Completed 68/70: test index 1702, source class 7 / target class 4, Binary MAE 0.0361
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
   warnings.warn(
 /Users/ycchen/Desktop/TAI_Final_Project/LASTS_ElectricDevices_Pilot/.venv/lib/python3.9/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
@@ -1552,151 +1552,151 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
   "summary": {
     "Binary": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02768802045199901,
-      "sd_heldout_seven_class_probability_mae": 0.017152593346536085,
-      "mean_heldout_seven_class_probability_mse": 0.004582204066916755,
-      "sd_heldout_seven_class_probability_mse": 0.004410056087167914,
-      "mean_heldout_top1_agreement": 0.7027619047619048,
-      "mean_heldout_target_probability_mae": 0.08460079966365981,
-      "mean_tree_depth": 3.642857142857143,
-      "mean_tree_leaves": 8.814285714285715
+      "mean_heldout_seven_class_probability_mae": 0.027722327235600846,
+      "sd_heldout_seven_class_probability_mae": 0.0171040783563327,
+      "mean_heldout_seven_class_probability_mse": 0.004591187085568667,
+      "sd_heldout_seven_class_probability_mse": 0.004397792869366673,
+      "mean_heldout_top1_agreement": 0.7000952380952381,
+      "mean_heldout_target_probability_mae": 0.08474471016104797,
+      "mean_tree_depth": 3.6285714285714286,
+      "mean_tree_leaves": 8.9
     },
     "Binary + Position": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02623378540749132,
-      "sd_heldout_seven_class_probability_mae": 0.0163795182886661,
-      "mean_heldout_seven_class_probability_mse": 0.004306145847381259,
-      "sd_heldout_seven_class_probability_mse": 0.004305848215392592,
-      "mean_heldout_top1_agreement": 0.7304761904761904,
-      "mean_heldout_target_probability_mae": 0.07986073064814786,
-      "mean_tree_depth": 4.542857142857143,
-      "mean_tree_leaves": 14.6
+      "mean_heldout_seven_class_probability_mae": 0.026242366852917243,
+      "sd_heldout_seven_class_probability_mae": 0.016313733162902983,
+      "mean_heldout_seven_class_probability_mse": 0.004296084816293622,
+      "sd_heldout_seven_class_probability_mse": 0.004290102607424392,
+      "mean_heldout_top1_agreement": 0.7271428571428569,
+      "mean_heldout_target_probability_mae": 0.07993004380883538,
+      "mean_tree_depth": 4.571428571428571,
+      "mean_tree_leaves": 14.714285714285714
     },
     "Binary + Distance": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.026371549745430448,
-      "sd_heldout_seven_class_probability_mae": 0.01724631725920524,
-      "mean_heldout_seven_class_probability_mse": 0.004401057290857054,
-      "sd_heldout_seven_class_probability_mse": 0.004716108049546159,
-      "mean_heldout_top1_agreement": 0.7248571428571429,
-      "mean_heldout_target_probability_mae": 0.08017455934907192,
-      "mean_tree_depth": 4.414285714285715,
-      "mean_tree_leaves": 14.585714285714285
+      "mean_heldout_seven_class_probability_mae": 0.026352364692080493,
+      "sd_heldout_seven_class_probability_mae": 0.017225319347492767,
+      "mean_heldout_seven_class_probability_mse": 0.004392911465988999,
+      "sd_heldout_seven_class_probability_mse": 0.004713545338792664,
+      "mean_heldout_top1_agreement": 0.727142857142857,
+      "mean_heldout_target_probability_mae": 0.08006451380154847,
+      "mean_tree_depth": 4.442857142857143,
+      "mean_tree_leaves": 14.557142857142857
     },
     "Binary + Position + Distance": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02544708738668994,
-      "sd_heldout_seven_class_probability_mae": 0.016495282676527275,
-      "mean_heldout_seven_class_probability_mse": 0.004159717228907929,
-      "sd_heldout_seven_class_probability_mse": 0.004383047945054815,
-      "mean_heldout_top1_agreement": 0.7454285714285714,
-      "mean_heldout_target_probability_mae": 0.07700819865591604,
-      "mean_tree_depth": 4.8428571428571425,
-      "mean_tree_leaves": 16.65714285714286
+      "mean_heldout_seven_class_probability_mae": 0.025497936942135604,
+      "sd_heldout_seven_class_probability_mae": 0.016486519092873356,
+      "mean_heldout_seven_class_probability_mse": 0.004164096682398582,
+      "sd_heldout_seven_class_probability_mse": 0.004375702402838093,
+      "mean_heldout_top1_agreement": 0.7435238095238095,
+      "mean_heldout_target_probability_mae": 0.07716438405032204,
+      "mean_tree_depth": 4.914285714285715,
+      "mean_tree_leaves": 16.97142857142857
     },
     "Binary + Position + Distance + Order": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.025253066465214483,
-      "sd_heldout_seven_class_probability_mae": 0.01621531196482712,
-      "mean_heldout_seven_class_probability_mse": 0.0040453639028621095,
-      "sd_heldout_seven_class_probability_mse": 0.004225120406199757,
-      "mean_heldout_top1_agreement": 0.7438095238095238,
-      "mean_heldout_target_probability_mae": 0.07662098829035098,
-      "mean_tree_depth": 4.8428571428571425,
-      "mean_tree_leaves": 15.914285714285715
+      "mean_heldout_seven_class_probability_mae": 0.025409691307492974,
+      "sd_heldout_seven_class_probability_mae": 0.016256399630534463,
+      "mean_heldout_seven_class_probability_mse": 0.004075907544818485,
+      "sd_heldout_seven_class_probability_mse": 0.004223728494196948,
+      "mean_heldout_top1_agreement": 0.7451428571428572,
+      "mean_heldout_target_probability_mae": 0.07725939413775984,
+      "mean_tree_depth": 4.885714285714286,
+      "mean_tree_leaves": 15.957142857142857
     }
   },
   "paired_comparisons_vs_binary": {
     "Binary + Position": {
-      "mean_mae_difference_vs_binary": -0.0014542350445076865,
+      "mean_mae_difference_vs_binary": -0.0014799603826836036,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.002032476026132224,
-        -0.0009030998957573436
+        -0.0020452439421418662,
+        -0.0009432319303185572
       ],
-      "cases_with_lower_mae_than_binary": 48,
+      "cases_with_lower_mae_than_binary": 49,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 5.2522174599979214
+      "relative_mae_reduction_percent": 5.338514223953919
     },
     "Binary + Distance": {
-      "mean_mae_difference_vs_binary": -0.0013164707065685636,
+      "mean_mae_difference_vs_binary": -0.0013699625435203582,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0021483163490607143,
-        -0.0005377802091289628
+        -0.0022055046894215486,
+        -0.0006062851639065165
       ],
-      "cases_with_lower_mae_than_binary": 50,
+      "cases_with_lower_mae_than_binary": 49,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 4.754658097897767
+      "relative_mae_reduction_percent": 4.941729934422876
     },
     "Binary + Position + Distance": {
-      "mean_mae_difference_vs_binary": -0.0022409330653090664,
+      "mean_mae_difference_vs_binary": -0.002224390293465242,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0030865602467897483,
-        -0.0014732064841127882
+        -0.003064035469970831,
+        -0.0014701114885050796
       ],
-      "cases_with_lower_mae_than_binary": 59,
+      "cases_with_lower_mae_than_binary": 60,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 8.093511304623721
+      "relative_mae_reduction_percent": 8.023822367296397
     },
     "Binary + Position + Distance + Order": {
-      "mean_mae_difference_vs_binary": -0.0024349539867845223,
+      "mean_mae_difference_vs_binary": -0.0023126359281078705,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0032747628289722308,
-        -0.001684483306920812
+        -0.0031477081282712325,
+        -0.0015672794188617846
       ],
-      "cases_with_lower_mae_than_binary": 61,
+      "cases_with_lower_mae_than_binary": 60,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 8.79425089636095
+      "relative_mae_reduction_percent": 8.342142088049517
     }
   },
   "paired_mse_comparisons_vs_binary": {
     "Binary + Position": {
-      "mean_mse_difference_vs_binary": -0.0002760582195354946,
+      "mean_mse_difference_vs_binary": -0.0002951022692750447,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.00046574543619440454,
-        -9.370484310185027e-05
+        -0.00048387880293189066,
+        -0.00011382300563958338
       ],
-      "cases_with_lower_mse_than_binary": 48,
+      "cases_with_lower_mse_than_binary": 49,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 6.024572793006316
+      "relative_mse_reduction_percent": 6.427581010641688
     },
     "Binary + Distance": {
-      "mean_mse_difference_vs_binary": -0.00018114677605970053,
+      "mean_mse_difference_vs_binary": -0.00019827561957966707,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.00046399410907862224,
-        8.830572949084967e-05
+        -0.00047834229708587596,
+        7.22148071699214e-05
       ],
       "cases_with_lower_mse_than_binary": 48,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 3.9532673231986784
+      "relative_mse_reduction_percent": 4.318613375675779
     },
     "Binary + Position + Distance": {
-      "mean_mse_difference_vs_binary": -0.0004224868380088263,
+      "mean_mse_difference_vs_binary": -0.0004270904031700862,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.0006987969029465968,
-        -0.00017615910529846773
-      ],
-      "cases_with_lower_mse_than_binary": 56,
-      "cases_total": 70,
-      "relative_mse_reduction_percent": 9.22016636184223
-    },
-    "Binary + Position + Distance + Order": {
-      "mean_mse_difference_vs_binary": -0.0005368401640546452,
-      "bootstrap_95ci_mean_mse_difference": [
-        -0.0008021043070456237,
-        -0.00030015822975289105
+        -0.0007060221597262346,
+        -0.00018066025531518397
       ],
       "cases_with_lower_mse_than_binary": 57,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 11.715762899574894
+      "relative_mse_reduction_percent": 9.302395986269968
+    },
+    "Binary + Position + Distance + Order": {
+      "mean_mse_difference_vs_binary": -0.000515279540750183,
+      "bootstrap_95ci_mean_mse_difference": [
+        -0.0007817517940517104,
+        -0.00028073351140098376
+      ],
+      "cases_with_lower_mse_than_binary": 57,
+      "cases_total": 70,
+      "relative_mse_reduction_percent": 11.223231185020621
     }
   },
   "paired_order_increment_vs_position_distance": {
-    "mean_mae_difference": -0.0001940209214754558,
+    "mean_mae_difference": -8.824563464262885e-05,
     "bootstrap_95ci_mean_mae_difference": [
-      -0.0005961129484258289,
-      0.00015183619919026173
+      -0.0004939813065335661,
+      0.0002676472376737398
     ],
-    "cases_with_lower_mae_after_adding_order": 23,
+    "cases_with_lower_mae_after_adding_order": 22,
     "cases_total": 70,
     "case_differences": [
       0.0,
@@ -1704,7 +1704,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.0003715705359161395,
       0.00017751915568936516,
       0.00026092657363571,
-      -0.00018494851732826084,
+      -0.0005687240026824164,
       0.0013621642505421486,
       -0.0015201546701353007,
       -0.00726105167993777,
@@ -1713,7 +1713,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.0007310792927763682,
       -1.9165724537972828e-05,
       -0.0001385149837237181,
-      0.0,
+      0.0035240502082328484,
       0.0,
       0.0008180200959636182,
       -0.00023812172502143264,
@@ -1723,11 +1723,11 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.0,
       0.0,
       0.0018128285571090003,
-      -0.0020210763114488703,
+      -0.0014573123988745537,
       -0.007646027066630985,
       0.0,
       0.0,
-      0.0,
+      -0.00022906302120613564,
       -0.0004657432064613283,
       0.0,
       0.0019964202607401955,
@@ -1743,7 +1743,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.00010695274333376303,
       -0.0002992366971211191,
       0.0,
-      0.0009381841422956699,
+      1.6341963613015348e-05,
       0.0,
       -0.0005335593891189969,
       0.0017338933131654938,
@@ -1760,24 +1760,24 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       -0.0007773481693996234,
       0.0,
       0.0,
-      -0.002251390978530738,
+      0.0008347191292497128,
       -0.00018884071814923888,
       -0.00023126112445748248,
       -6.314791439071543e-05,
       0.00038848527722551776,
       0.0,
-      -0.0012930107744769867,
+      0.00047201576047622984,
       -8.093498218856437e-05,
       -0.0012408638370389122
     ]
   },
   "paired_order_mse_increment_vs_position_distance": {
-    "mean_mse_difference": -0.00011435332604581884,
+    "mean_mse_difference": -8.818913758009684e-05,
     "bootstrap_95ci_mean_mse_difference": [
-      -0.0003338908990036128,
-      6.417508022575723e-05
+      -0.000310400519729073,
+      9.393457870430645e-05
     ],
-    "cases_with_lower_mse_after_adding_order": 23,
+    "cases_with_lower_mse_after_adding_order": 22,
     "cases_total": 70,
     "case_differences": [
       0.0,
@@ -1785,7 +1785,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.00024314621845792327,
       3.450847987645708e-05,
       0.0002668094778418596,
-      -0.00016280688678421956,
+      -9.947361758462156e-05,
       0.0005488447903870949,
       -0.0001764241953942829,
       -0.004481318308141094,
@@ -1794,7 +1794,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.0003743676910744915,
       4.687539735800071e-05,
       -1.1820445477369245e-05,
-      0.0,
+      0.0010470559963966005,
       0.0,
       0.00026001654255130777,
       -4.969622014982383e-05,
@@ -1804,11 +1804,11 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       0.0,
       0.0,
       0.0012224038830115896,
-      -0.00011469529258217696,
+      -0.0003005785686804943,
       -0.0035892399339783835,
       0.0,
       0.0,
-      0.0,
+      -0.00019875660014824666,
       -4.092983934052838e-05,
       0.0,
       0.00034415922806865047,
@@ -1824,7 +1824,7 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       1.2467265629992016e-05,
       -2.4401733780875755e-05,
       0.0,
-      0.00012734130471642115,
+      1.6896193087484555e-05,
       0.0,
       -0.0003675437580808313,
       0.00031525164398775365,
@@ -1841,13 +1841,13 @@ Completed 70/70: test index 1585, source class 7 / target class 4, Binary MAE 0.
       -0.002139159831762341,
       0.0,
       0.0,
-      -0.0004065005710513342,
+      7.079588973146278e-05,
       -3.2582877662677744e-05,
       -9.19265697397185e-06,
       -4.167428559006029e-05,
       1.480562102324092e-05,
       0.0,
-      -0.000542331294398863,
+      0.0001965611596981805,
       -3.1272269456324856e-06,
       -0.0010761719447162851
     ]

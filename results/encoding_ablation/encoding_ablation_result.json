@@ -5,7 +5,7 @@
   "surrogate": "multi-output DecisionTreeRegressor; identical TPE Bayesian search protocol per encoding",
   "tree_search": {
     "method": "Optuna TPE Bayesian optimization",
-    "objective": "minimize five-fold cross-validated MAE",
+    "objective": "minimize five-fold cross-validated seven-output probability MAE",
     "trials_per_case_per_encoding": 20,
     "search_space": {
       "max_depth": {
@@ -23,7 +23,36 @@
         "low": 0.01,
         "high": 0.05
       }
-    }
+    },
+    "cv_rule": "5-fold KFold with shuffle=True; split the 350 fitting samples only; seed = global seed + test-case index; select by mean fold MAE; refit best estimator on all 350 fitting samples"
+  },
+  "shapelet_classifier_search": {
+    "method": "Optuna TPE Bayesian optimization",
+    "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+    "trials_per_case": 20,
+    "tree_parameter_space": {
+      "max_depth": {
+        "type": "integer",
+        "low": 2,
+        "high": 6
+      },
+      "min_samples_split": {
+        "type": "float",
+        "low": 0.01,
+        "high": 0.05
+      },
+      "min_samples_leaf": {
+        "type": "float",
+        "low": 0.01,
+        "high": 0.05
+      }
+    },
+    "threshold_quantiles": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "cv_rule": "5-fold StratifiedKFold with shuffle=True on the fitting partition only; each fold calculates its threshold from that fold's training distances, evaluates on its validation fold, then the selected threshold and tree are refit on all fitting samples"
   },
   "case_sampling": {
     "cases_per_class": 10,
@@ -44,7 +73,7 @@
     "fit_fraction": 0.7,
     "heldout_fraction": 0.3,
     "split": "stratified target-vs-rest; same split shared by all five encodings within each case",
-    "shared_controls": "same decoded neighborhood, black-box probability targets, fit/holdout indices, fit-only shapelets, and LASTS binary threshold per case",
+    "shared_controls": "same decoded neighborhood, black-box probability targets, fit/holdout indices, fit-only shapelets and threshold per case",
     "position": "best-match start divided by (series length - shapelet length), gated by presence",
     "distance": "minimum shapelet distance divided by its fit-set 95th percentile, gated by presence",
     "order": "+1 if both shapelets are present and the first starts earlier; -1 if the second starts earlier; 0 if either is absent or starts tie"
@@ -61,151 +90,151 @@
   "summary": {
     "Binary": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02768802045199901,
-      "sd_heldout_seven_class_probability_mae": 0.017152593346536085,
-      "mean_heldout_seven_class_probability_mse": 0.004582204066916755,
-      "sd_heldout_seven_class_probability_mse": 0.004410056087167914,
-      "mean_heldout_top1_agreement": 0.7027619047619048,
-      "mean_heldout_target_probability_mae": 0.08460079966365981,
-      "mean_tree_depth": 3.642857142857143,
-      "mean_tree_leaves": 8.814285714285715
+      "mean_heldout_seven_class_probability_mae": 0.027722327235600846,
+      "sd_heldout_seven_class_probability_mae": 0.0171040783563327,
+      "mean_heldout_seven_class_probability_mse": 0.004591187085568667,
+      "sd_heldout_seven_class_probability_mse": 0.004397792869366673,
+      "mean_heldout_top1_agreement": 0.7000952380952381,
+      "mean_heldout_target_probability_mae": 0.08474471016104797,
+      "mean_tree_depth": 3.6285714285714286,
+      "mean_tree_leaves": 8.9
     },
     "Binary + Position": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02623378540749132,
-      "sd_heldout_seven_class_probability_mae": 0.0163795182886661,
-      "mean_heldout_seven_class_probability_mse": 0.004306145847381259,
-      "sd_heldout_seven_class_probability_mse": 0.004305848215392592,
-      "mean_heldout_top1_agreement": 0.7304761904761904,
-      "mean_heldout_target_probability_mae": 0.07986073064814786,
-      "mean_tree_depth": 4.542857142857143,
-      "mean_tree_leaves": 14.6
+      "mean_heldout_seven_class_probability_mae": 0.026242366852917243,
+      "sd_heldout_seven_class_probability_mae": 0.016313733162902983,
+      "mean_heldout_seven_class_probability_mse": 0.004296084816293622,
+      "sd_heldout_seven_class_probability_mse": 0.004290102607424392,
+      "mean_heldout_top1_agreement": 0.7271428571428569,
+      "mean_heldout_target_probability_mae": 0.07993004380883538,
+      "mean_tree_depth": 4.571428571428571,
+      "mean_tree_leaves": 14.714285714285714
     },
     "Binary + Distance": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.026371549745430448,
-      "sd_heldout_seven_class_probability_mae": 0.01724631725920524,
-      "mean_heldout_seven_class_probability_mse": 0.004401057290857054,
-      "sd_heldout_seven_class_probability_mse": 0.004716108049546159,
-      "mean_heldout_top1_agreement": 0.7248571428571429,
-      "mean_heldout_target_probability_mae": 0.08017455934907192,
-      "mean_tree_depth": 4.414285714285715,
-      "mean_tree_leaves": 14.585714285714285
+      "mean_heldout_seven_class_probability_mae": 0.026352364692080493,
+      "sd_heldout_seven_class_probability_mae": 0.017225319347492767,
+      "mean_heldout_seven_class_probability_mse": 0.004392911465988999,
+      "sd_heldout_seven_class_probability_mse": 0.004713545338792664,
+      "mean_heldout_top1_agreement": 0.727142857142857,
+      "mean_heldout_target_probability_mae": 0.08006451380154847,
+      "mean_tree_depth": 4.442857142857143,
+      "mean_tree_leaves": 14.557142857142857
     },
     "Binary + Position + Distance": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.02544708738668994,
-      "sd_heldout_seven_class_probability_mae": 0.016495282676527275,
-      "mean_heldout_seven_class_probability_mse": 0.004159717228907929,
-      "sd_heldout_seven_class_probability_mse": 0.004383047945054815,
-      "mean_heldout_top1_agreement": 0.7454285714285714,
-      "mean_heldout_target_probability_mae": 0.07700819865591604,
-      "mean_tree_depth": 4.8428571428571425,
-      "mean_tree_leaves": 16.65714285714286
+      "mean_heldout_seven_class_probability_mae": 0.025497936942135604,
+      "sd_heldout_seven_class_probability_mae": 0.016486519092873356,
+      "mean_heldout_seven_class_probability_mse": 0.004164096682398582,
+      "sd_heldout_seven_class_probability_mse": 0.004375702402838093,
+      "mean_heldout_top1_agreement": 0.7435238095238095,
+      "mean_heldout_target_probability_mae": 0.07716438405032204,
+      "mean_tree_depth": 4.914285714285715,
+      "mean_tree_leaves": 16.97142857142857
     },
     "Binary + Position + Distance + Order": {
       "n_cases": 70,
-      "mean_heldout_seven_class_probability_mae": 0.025253066465214483,
-      "sd_heldout_seven_class_probability_mae": 0.01621531196482712,
-      "mean_heldout_seven_class_probability_mse": 0.0040453639028621095,
-      "sd_heldout_seven_class_probability_mse": 0.004225120406199757,
-      "mean_heldout_top1_agreement": 0.7438095238095238,
-      "mean_heldout_target_probability_mae": 0.07662098829035098,
-      "mean_tree_depth": 4.8428571428571425,
-      "mean_tree_leaves": 15.914285714285715
+      "mean_heldout_seven_class_probability_mae": 0.025409691307492974,
+      "sd_heldout_seven_class_probability_mae": 0.016256399630534463,
+      "mean_heldout_seven_class_probability_mse": 0.004075907544818485,
+      "sd_heldout_seven_class_probability_mse": 0.004223728494196948,
+      "mean_heldout_top1_agreement": 0.7451428571428572,
+      "mean_heldout_target_probability_mae": 0.07725939413775984,
+      "mean_tree_depth": 4.885714285714286,
+      "mean_tree_leaves": 15.957142857142857
     }
   },
   "paired_comparisons_vs_binary": {
     "Binary + Position": {
-      "mean_mae_difference_vs_binary": -0.0014542350445076865,
+      "mean_mae_difference_vs_binary": -0.0014799603826836036,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.002032476026132224,
-        -0.0009030998957573436
+        -0.0020452439421418662,
+        -0.0009432319303185572
       ],
-      "cases_with_lower_mae_than_binary": 48,
+      "cases_with_lower_mae_than_binary": 49,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 5.2522174599979214
+      "relative_mae_reduction_percent": 5.338514223953919
     },
     "Binary + Distance": {
-      "mean_mae_difference_vs_binary": -0.0013164707065685636,
+      "mean_mae_difference_vs_binary": -0.0013699625435203582,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0021483163490607143,
-        -0.0005377802091289628
+        -0.0022055046894215486,
+        -0.0006062851639065165
       ],
-      "cases_with_lower_mae_than_binary": 50,
+      "cases_with_lower_mae_than_binary": 49,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 4.754658097897767
+      "relative_mae_reduction_percent": 4.941729934422876
     },
     "Binary + Position + Distance": {
-      "mean_mae_difference_vs_binary": -0.0022409330653090664,
+      "mean_mae_difference_vs_binary": -0.002224390293465242,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0030865602467897483,
-        -0.0014732064841127882
+        -0.003064035469970831,
+        -0.0014701114885050796
       ],
-      "cases_with_lower_mae_than_binary": 59,
+      "cases_with_lower_mae_than_binary": 60,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 8.093511304623721
+      "relative_mae_reduction_percent": 8.023822367296397
     },
     "Binary + Position + Distance + Order": {
-      "mean_mae_difference_vs_binary": -0.0024349539867845223,
+      "mean_mae_difference_vs_binary": -0.0023126359281078705,
       "bootstrap_95ci_mean_mae_difference": [
-        -0.0032747628289722308,
-        -0.001684483306920812
+        -0.0031477081282712325,
+        -0.0015672794188617846
       ],
-      "cases_with_lower_mae_than_binary": 61,
+      "cases_with_lower_mae_than_binary": 60,
       "cases_total": 70,
-      "relative_mae_reduction_percent": 8.79425089636095
+      "relative_mae_reduction_percent": 8.342142088049517
     }
   },
   "paired_mse_comparisons_vs_binary": {
     "Binary + Position": {
-      "mean_mse_difference_vs_binary": -0.0002760582195354946,
+      "mean_mse_difference_vs_binary": -0.0002951022692750447,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.00046574543619440454,
-        -9.370484310185027e-05
+        -0.00048387880293189066,
+        -0.00011382300563958338
       ],
-      "cases_with_lower_mse_than_binary": 48,
+      "cases_with_lower_mse_than_binary": 49,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 6.024572793006316
+      "relative_mse_reduction_percent": 6.427581010641688
     },
     "Binary + Distance": {
-      "mean_mse_difference_vs_binary": -0.00018114677605970053,
+      "mean_mse_difference_vs_binary": -0.00019827561957966707,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.00046399410907862224,
-        8.830572949084967e-05
+        -0.00047834229708587596,
+        7.22148071699214e-05
       ],
       "cases_with_lower_mse_than_binary": 48,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 3.9532673231986784
+      "relative_mse_reduction_percent": 4.318613375675779
     },
     "Binary + Position + Distance": {
-      "mean_mse_difference_vs_binary": -0.0004224868380088263,
+      "mean_mse_difference_vs_binary": -0.0004270904031700862,
       "bootstrap_95ci_mean_mse_difference": [
-        -0.0006987969029465968,
-        -0.00017615910529846773
-      ],
-      "cases_with_lower_mse_than_binary": 56,
-      "cases_total": 70,
-      "relative_mse_reduction_percent": 9.22016636184223
-    },
-    "Binary + Position + Distance + Order": {
-      "mean_mse_difference_vs_binary": -0.0005368401640546452,
-      "bootstrap_95ci_mean_mse_difference": [
-        -0.0008021043070456237,
-        -0.00030015822975289105
+        -0.0007060221597262346,
+        -0.00018066025531518397
       ],
       "cases_with_lower_mse_than_binary": 57,
       "cases_total": 70,
-      "relative_mse_reduction_percent": 11.715762899574894
+      "relative_mse_reduction_percent": 9.302395986269968
+    },
+    "Binary + Position + Distance + Order": {
+      "mean_mse_difference_vs_binary": -0.000515279540750183,
+      "bootstrap_95ci_mean_mse_difference": [
+        -0.0007817517940517104,
+        -0.00028073351140098376
+      ],
+      "cases_with_lower_mse_than_binary": 57,
+      "cases_total": 70,
+      "relative_mse_reduction_percent": 11.223231185020621
     }
   },
   "paired_order_increment_vs_position_distance": {
-    "mean_mae_difference": -0.0001940209214754558,
+    "mean_mae_difference": -8.824563464262885e-05,
     "bootstrap_95ci_mean_mae_difference": [
-      -0.0005961129484258289,
-      0.00015183619919026173
+      -0.0004939813065335661,
+      0.0002676472376737398
     ],
-    "cases_with_lower_mae_after_adding_order": 23,
+    "cases_with_lower_mae_after_adding_order": 22,
     "cases_total": 70,
     "case_differences": [
       0.0,
@@ -213,7 +242,7 @@
       0.0003715705359161395,
       0.00017751915568936516,
       0.00026092657363571,
-      -0.00018494851732826084,
+      -0.0005687240026824164,
       0.0013621642505421486,
       -0.0015201546701353007,
       -0.00726105167993777,
@@ -222,7 +251,7 @@
       0.0007310792927763682,
       -1.9165724537972828e-05,
       -0.0001385149837237181,
-      0.0,
+      0.0035240502082328484,
       0.0,
       0.0008180200959636182,
       -0.00023812172502143264,
@@ -232,11 +261,11 @@
       0.0,
       0.0,
       0.0018128285571090003,
-      -0.0020210763114488703,
+      -0.0014573123988745537,
       -0.007646027066630985,
       0.0,
       0.0,
-      0.0,
+      -0.00022906302120613564,
       -0.0004657432064613283,
       0.0,
       0.0019964202607401955,
@@ -252,7 +281,7 @@
       0.00010695274333376303,
       -0.0002992366971211191,
       0.0,
-      0.0009381841422956699,
+      1.6341963613015348e-05,
       0.0,
       -0.0005335593891189969,
       0.0017338933131654938,
@@ -269,24 +298,24 @@
       -0.0007773481693996234,
       0.0,
       0.0,
-      -0.002251390978530738,
+      0.0008347191292497128,
       -0.00018884071814923888,
       -0.00023126112445748248,
       -6.314791439071543e-05,
       0.00038848527722551776,
       0.0,
-      -0.0012930107744769867,
+      0.00047201576047622984,
       -8.093498218856437e-05,
       -0.0012408638370389122
     ]
   },
   "paired_order_mse_increment_vs_position_distance": {
-    "mean_mse_difference": -0.00011435332604581884,
+    "mean_mse_difference": -8.818913758009684e-05,
     "bootstrap_95ci_mean_mse_difference": [
-      -0.0003338908990036128,
-      6.417508022575723e-05
+      -0.000310400519729073,
+      9.393457870430645e-05
     ],
-    "cases_with_lower_mse_after_adding_order": 23,
+    "cases_with_lower_mse_after_adding_order": 22,
     "cases_total": 70,
     "case_differences": [
       0.0,
@@ -294,7 +323,7 @@
       0.00024314621845792327,
       3.450847987645708e-05,
       0.0002668094778418596,
-      -0.00016280688678421956,
+      -9.947361758462156e-05,
       0.0005488447903870949,
       -0.0001764241953942829,
       -0.004481318308141094,
@@ -303,7 +332,7 @@
       0.0003743676910744915,
       4.687539735800071e-05,
       -1.1820445477369245e-05,
-      0.0,
+      0.0010470559963966005,
       0.0,
       0.00026001654255130777,
       -4.969622014982383e-05,
@@ -313,11 +342,11 @@
       0.0,
       0.0,
       0.0012224038830115896,
-      -0.00011469529258217696,
+      -0.0003005785686804943,
       -0.0035892399339783835,
       0.0,
       0.0,
-      0.0,
+      -0.00019875660014824666,
       -4.092983934052838e-05,
       0.0,
       0.00034415922806865047,
@@ -333,7 +362,7 @@
       1.2467265629992016e-05,
       -2.4401733780875755e-05,
       0.0,
-      0.00012734130471642115,
+      1.6896193087484555e-05,
       0.0,
       -0.0003675437580808313,
       0.00031525164398775365,
@@ -350,13 +379,13 @@
       -0.002139159831762341,
       0.0,
       0.0,
-      -0.0004065005710513342,
+      7.079588973146278e-05,
       -3.2582877662677744e-05,
       -9.19265697397185e-06,
       -4.167428559006029e-05,
       1.480562102324092e-05,
       0.0,
-      -0.000542331294398863,
+      0.0001965611596981805,
       -3.1272269456324856e-06,
       -0.0010761719447162851
     ]
@@ -398,6 +427,20 @@
           1.286473798751831
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7514285714285714,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.04446126134136306,
+          "min_samples_leaf": 0.010404691738098383,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 2.0958218812942504
       },
       "encodings": {
         "Binary": {
@@ -539,6 +582,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7828571428571429,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.04928331808094276,
+          "min_samples_leaf": 0.01978622711898745,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 1.1418038368225099
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.031058748647199635,
@@ -678,6 +735,20 @@
           0.15686603114008904
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7085714285714285,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.0324294807220558,
+          "min_samples_leaf": 0.046101695813701486,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.22075161933898926
       },
       "encodings": {
         "Binary": {
@@ -819,6 +890,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8428571428571429,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.0218201895286835,
+          "min_samples_leaf": 0.03178413842458262,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.009190814103931189
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.03126878732276579,
@@ -959,6 +1044,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7428571428571429,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.049086875725174645,
+          "min_samples_leaf": 0.040876829148874826,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.48812993764877316
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.04445694417642155,
@@ -1086,7 +1185,7 @@
           18,
           18
         ],
-        "threshold": 0.007076941430568695,
+        "threshold": 0.010520811099559069,
         "distance_q95_fit": [
           0.010458841547369957,
           0.01373779112473131,
@@ -1099,105 +1198,119 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8542857142857143,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.036238192637188485,
+          "min_samples_leaf": 0.01288117031706009,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.010520811099559069
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.0314161314830636,
-          "heldout_seven_class_probability_mse": 0.004847810350216996,
-          "heldout_seven_class_probability_rmse": 0.06962621884187735,
-          "heldout_top1_agreement": 0.8733333333333333,
-          "heldout_target_probability_mae": 0.10629308905562317,
-          "heldout_target_rest_accuracy": 0.8733333333333333,
-          "heldout_target_rest_f1": 0.8741721854304636,
-          "cv_mean_absolute_error": 0.029047899814519912,
-          "best_params": {
-            "max_depth": 6,
-            "min_samples_split": 0.036238192637188485,
-            "min_samples_leaf": 0.01288117031706009
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 6,
-          "tree_leaves": 23,
-          "feature_count": 8
-        },
-        "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.03350240642107417,
-          "heldout_seven_class_probability_mse": 0.005800852523378533,
-          "heldout_seven_class_probability_rmse": 0.07616332794316785,
-          "heldout_top1_agreement": 0.8466666666666667,
-          "heldout_target_probability_mae": 0.11428188601772012,
-          "heldout_target_rest_accuracy": 0.8466666666666667,
-          "heldout_target_rest_f1": 0.8368794326241135,
-          "cv_mean_absolute_error": 0.03141214419372438,
-          "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.026203755223803984,
-            "min_samples_leaf": 0.01587619210909786
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 8,
-          "feature_count": 16
-        },
-        "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.033952119048430617,
-          "heldout_seven_class_probability_mse": 0.005771425542523928,
-          "heldout_seven_class_probability_rmse": 0.07596989892400757,
-          "heldout_top1_agreement": 0.8133333333333334,
-          "heldout_target_probability_mae": 0.11530490513693233,
-          "heldout_target_rest_accuracy": 0.8133333333333334,
-          "heldout_target_rest_f1": 0.8133333333333334,
-          "cv_mean_absolute_error": 0.02931564148741119,
+          "heldout_seven_class_probability_mae": 0.03309058442000475,
+          "heldout_seven_class_probability_mse": 0.0058221507704573575,
+          "heldout_seven_class_probability_rmse": 0.07630301940590134,
+          "heldout_top1_agreement": 0.84,
+          "heldout_target_probability_mae": 0.11198251202237036,
+          "heldout_target_rest_accuracy": 0.84,
+          "heldout_target_rest_f1": 0.8378378378378378,
+          "cv_mean_absolute_error": 0.03338866658057557,
           "best_params": {
             "max_depth": 5,
-            "min_samples_split": 0.010442400665695743,
-            "min_samples_leaf": 0.013477372259593725
+            "min_samples_split": 0.04973157967489,
+            "min_samples_leaf": 0.010299068101020372
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 26,
+          "tree_leaves": 14,
+          "feature_count": 8
+        },
+        "Binary + Position": {
+          "heldout_seven_class_probability_mae": 0.03329432140819879,
+          "heldout_seven_class_probability_mse": 0.006200890805003208,
+          "heldout_seven_class_probability_rmse": 0.07874573515437651,
+          "heldout_top1_agreement": 0.84,
+          "heldout_target_probability_mae": 0.1122762789149475,
+          "heldout_target_rest_accuracy": 0.84,
+          "heldout_target_rest_f1": 0.8461538461538461,
+          "cv_mean_absolute_error": 0.03320339662455054,
+          "best_params": {
+            "max_depth": 5,
+            "min_samples_split": 0.048550016154545,
+            "min_samples_leaf": 0.020930621248968585
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 5,
+          "tree_leaves": 24,
+          "feature_count": 16
+        },
+        "Binary + Distance": {
+          "heldout_seven_class_probability_mae": 0.030418431881360848,
+          "heldout_seven_class_probability_mse": 0.004571817052827609,
+          "heldout_seven_class_probability_rmse": 0.06761521317593851,
+          "heldout_top1_agreement": 0.88,
+          "heldout_target_probability_mae": 0.10215022310552285,
+          "heldout_target_rest_accuracy": 0.88,
+          "heldout_target_rest_f1": 0.8783783783783784,
+          "cv_mean_absolute_error": 0.03200822031157843,
+          "best_params": {
+            "max_depth": 6,
+            "min_samples_split": 0.03529755192496188,
+            "min_samples_leaf": 0.04574396274957668
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 6,
+          "tree_leaves": 17,
           "feature_count": 16
         },
         "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.03228016877621404,
-          "heldout_seven_class_probability_mse": 0.00529271612760079,
-          "heldout_seven_class_probability_rmse": 0.07275105585213722,
-          "heldout_top1_agreement": 0.8466666666666667,
-          "heldout_target_probability_mae": 0.10985307297963791,
-          "heldout_target_rest_accuracy": 0.8466666666666667,
-          "heldout_target_rest_f1": 0.8368794326241135,
-          "cv_mean_absolute_error": 0.029442888933774995,
+          "heldout_seven_class_probability_mae": 0.0327550240336573,
+          "heldout_seven_class_probability_mse": 0.005782351809146946,
+          "heldout_seven_class_probability_rmse": 0.07604177673586372,
+          "heldout_top1_agreement": 0.8533333333333334,
+          "heldout_target_probability_mae": 0.11007941763812353,
+          "heldout_target_rest_accuracy": 0.8533333333333334,
+          "heldout_target_rest_f1": 0.8571428571428571,
+          "cv_mean_absolute_error": 0.030802170143212883,
           "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.032025775760887144,
-            "min_samples_leaf": 0.0132361903524458
+            "max_depth": 4,
+            "min_samples_split": 0.049941549945186285,
+            "min_samples_leaf": 0.02714994338732331
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 8,
+          "tree_depth": 4,
+          "tree_leaves": 14,
           "feature_count": 24
         },
         "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.03209522025888578,
-          "heldout_seven_class_probability_mse": 0.00512990924081657,
-          "heldout_seven_class_probability_rmse": 0.07162338473443272,
-          "heldout_top1_agreement": 0.8466666666666667,
-          "heldout_target_probability_mae": 0.1090714921350335,
-          "heldout_target_rest_accuracy": 0.8466666666666667,
-          "heldout_target_rest_f1": 0.8368794326241135,
-          "cv_mean_absolute_error": 0.029625475218749066,
+          "heldout_seven_class_probability_mae": 0.03218630003097488,
+          "heldout_seven_class_probability_mse": 0.005682878191562325,
+          "heldout_seven_class_probability_rmse": 0.07538486712571911,
+          "heldout_top1_agreement": 0.86,
+          "heldout_target_probability_mae": 0.10840222323327618,
+          "heldout_target_rest_accuracy": 0.86,
+          "heldout_target_rest_f1": 0.8609271523178808,
+          "cv_mean_absolute_error": 0.030911135721366424,
           "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.032025775760887144,
-            "min_samples_leaf": 0.0132361903524458
+            "max_depth": 4,
+            "min_samples_split": 0.049189101606555444,
+            "min_samples_leaf": 0.04296317755901369
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 8,
+          "tree_depth": 4,
+          "tree_leaves": 12,
           "feature_count": 52
         }
       }
@@ -1238,6 +1351,20 @@
           0.02674851156771183
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7942857142857143,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.011174933569982776,
+          "min_samples_leaf": 0.012296874266970136,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.011614436283707619
       },
       "encodings": {
         "Binary": {
@@ -1379,6 +1506,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8657142857142859,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.017252641871606498,
+          "min_samples_leaf": 0.010573745457574222,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.007371170911937952
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.023886622435144046,
@@ -1518,6 +1659,20 @@
           0.028339206799864788
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8028571428571428,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.010155950446189246,
+          "min_samples_leaf": 0.027539952019236705,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.6246394574642181
       },
       "encodings": {
         "Binary": {
@@ -1659,6 +1814,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.82,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.047227894540043926,
+          "min_samples_leaf": 0.036510608423309845,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.014595302753150463
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.04085508200879813,
@@ -1798,6 +1967,20 @@
           0.004106582095846534
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7914285714285715,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.04086021164437883,
+          "min_samples_leaf": 0.018975295349725446,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.007014515856280923
       },
       "encodings": {
         "Binary": {
@@ -1939,6 +2122,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8314285714285715,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.010208776444100391,
+          "min_samples_leaf": 0.030456222511734306,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.005238754907622933
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.02569632162617912,
@@ -2078,6 +2275,20 @@
           0.030956789385527376
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8028571428571428,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.010295101528534013,
+          "min_samples_leaf": 0.017492322680712553,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.01287228986620903
       },
       "encodings": {
         "Binary": {
@@ -2219,6 +2430,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.86,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.012732620709954054,
+          "min_samples_leaf": 0.03215582644130738,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.01240009246394038
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.011412314780473762,
@@ -2346,7 +2571,7 @@
           18,
           18
         ],
-        "threshold": 0.01206347020342946,
+        "threshold": 0.017662173509597777,
         "distance_q95_fit": [
           0.024446393083781007,
           0.07150670513510704,
@@ -2359,105 +2584,119 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8085714285714285,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.026616563324892466,
+          "min_samples_leaf": 0.02162956719032611,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.017662173509597777
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.039031193170084924,
-          "heldout_seven_class_probability_mse": 0.0069752320651351235,
-          "heldout_seven_class_probability_rmse": 0.08351785476851716,
-          "heldout_top1_agreement": 0.72,
-          "heldout_target_probability_mae": 0.12907852581200813,
-          "heldout_target_rest_accuracy": 0.72,
-          "heldout_target_rest_f1": 0.7083333333333334,
-          "cv_mean_absolute_error": 0.03741740847533455,
+          "heldout_seven_class_probability_mae": 0.03907409158483799,
+          "heldout_seven_class_probability_mse": 0.007042679418346911,
+          "heldout_seven_class_probability_rmse": 0.08392067336685825,
+          "heldout_top1_agreement": 0.8,
+          "heldout_target_probability_mae": 0.12898780220213926,
+          "heldout_target_rest_accuracy": 0.8,
+          "heldout_target_rest_f1": 0.8076923076923077,
+          "cv_mean_absolute_error": 0.03810712673445142,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.02172550562746434,
-            "min_samples_leaf": 0.04238715463865205
+            "max_depth": 4,
+            "min_samples_split": 0.012664160020856106,
+            "min_samples_leaf": 0.04267840725942504
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 5,
+          "tree_depth": 4,
           "tree_leaves": 12,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.03628162197447276,
-          "heldout_seven_class_probability_mse": 0.0061311291967265785,
-          "heldout_seven_class_probability_rmse": 0.07830152742269195,
-          "heldout_top1_agreement": 0.8333333333333334,
-          "heldout_target_probability_mae": 0.12034547176331084,
-          "heldout_target_rest_accuracy": 0.8333333333333334,
-          "heldout_target_rest_f1": 0.8299319727891157,
-          "cv_mean_absolute_error": 0.03686350089018375,
+          "heldout_seven_class_probability_mae": 0.03628944022113737,
+          "heldout_seven_class_probability_mse": 0.005955942560805319,
+          "heldout_seven_class_probability_rmse": 0.07717475338998706,
+          "heldout_top1_agreement": 0.8,
+          "heldout_target_probability_mae": 0.11897679266921966,
+          "heldout_target_rest_accuracy": 0.8,
+          "heldout_target_rest_f1": 0.8051948051948052,
+          "cv_mean_absolute_error": 0.035743591449110004,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.024336570741715854,
-            "min_samples_leaf": 0.016198527090775974
+            "max_depth": 6,
+            "min_samples_split": 0.04152820721188247,
+            "min_samples_leaf": 0.029444796384172002
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 22,
+          "tree_depth": 6,
+          "tree_leaves": 25,
           "feature_count": 16
         },
         "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.03391099224793447,
-          "heldout_seven_class_probability_mse": 0.005714935719235905,
-          "heldout_seven_class_probability_rmse": 0.0755971938582108,
-          "heldout_top1_agreement": 0.7533333333333333,
-          "heldout_target_probability_mae": 0.11161987742083501,
-          "heldout_target_rest_accuracy": 0.7533333333333333,
-          "heldout_target_rest_f1": 0.7701863354037267,
-          "cv_mean_absolute_error": 0.03667577339720644,
+          "heldout_seven_class_probability_mae": 0.034058898040482836,
+          "heldout_seven_class_probability_mse": 0.005972713327315836,
+          "heldout_seven_class_probability_rmse": 0.07728333149726295,
+          "heldout_top1_agreement": 0.7933333333333333,
+          "heldout_target_probability_mae": 0.11036661214949636,
+          "heldout_target_rest_accuracy": 0.7933333333333333,
+          "heldout_target_rest_f1": 0.7891156462585034,
+          "cv_mean_absolute_error": 0.038231257625085065,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.01868183276098886,
-            "min_samples_leaf": 0.03391152265606084
+            "max_depth": 4,
+            "min_samples_split": 0.024138375583335297,
+            "min_samples_leaf": 0.02011754900039215
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 5,
+          "tree_depth": 4,
           "tree_leaves": 15,
           "feature_count": 16
         },
         "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.03394137828935077,
-          "heldout_seven_class_probability_mse": 0.005923288677598802,
-          "heldout_seven_class_probability_rmse": 0.07696290455536876,
-          "heldout_top1_agreement": 0.7933333333333333,
-          "heldout_target_probability_mae": 0.1128211022117585,
-          "heldout_target_rest_accuracy": 0.7933333333333333,
-          "heldout_target_rest_f1": 0.7862068965517242,
-          "cv_mean_absolute_error": 0.034142907529053336,
+          "heldout_seven_class_probability_mae": 0.03568945998146226,
+          "heldout_seven_class_probability_mse": 0.006500875848090103,
+          "heldout_seven_class_probability_rmse": 0.0806280090792902,
+          "heldout_top1_agreement": 0.78,
+          "heldout_target_probability_mae": 0.11807295065034869,
+          "heldout_target_rest_accuracy": 0.78,
+          "heldout_target_rest_f1": 0.8,
+          "cv_mean_absolute_error": 0.03653356042062099,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.02075284230309448,
-            "min_samples_leaf": 0.03690217905924294
+            "max_depth": 6,
+            "min_samples_split": 0.04152820721188247,
+            "min_samples_leaf": 0.029444796384172002
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 17,
+          "tree_depth": 6,
+          "tree_leaves": 23,
           "feature_count": 24
         },
         "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.03394137828935077,
-          "heldout_seven_class_probability_mse": 0.005923288677598802,
-          "heldout_seven_class_probability_rmse": 0.07696290455536876,
-          "heldout_top1_agreement": 0.7933333333333333,
-          "heldout_target_probability_mae": 0.1128211022117585,
-          "heldout_target_rest_accuracy": 0.7933333333333333,
-          "heldout_target_rest_f1": 0.7862068965517242,
-          "cv_mean_absolute_error": 0.03429385631662638,
+          "heldout_seven_class_probability_mae": 0.03921351018969511,
+          "heldout_seven_class_probability_mse": 0.007547931844486704,
+          "heldout_seven_class_probability_rmse": 0.08687883427214424,
+          "heldout_top1_agreement": 0.74,
+          "heldout_target_probability_mae": 0.13041992855989085,
+          "heldout_target_rest_accuracy": 0.74,
+          "heldout_target_rest_f1": 0.7636363636363637,
+          "cv_mean_absolute_error": 0.035247395767702645,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.02075284230309448,
-            "min_samples_leaf": 0.03690217905924294
+            "max_depth": 6,
+            "min_samples_split": 0.04152820721188247,
+            "min_samples_leaf": 0.029444796384172002
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 17,
+          "tree_depth": 6,
+          "tree_leaves": 24,
           "feature_count": 52
         }
       }
@@ -2498,6 +2737,20 @@
           0.057576751708984374
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6142857142857142,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.02689382778998224,
+          "min_samples_leaf": 0.01189165308351737,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.25522044897079466
       },
       "encodings": {
         "Binary": {
@@ -2639,6 +2892,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8742857142857143,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.045301279202028324,
+          "min_samples_leaf": 0.0409883342543749,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.007944426126778125
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.021584466959426205,
@@ -2778,6 +3045,20 @@
           0.01911222897469998
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8457142857142858,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.027652784470318888,
+          "min_samples_leaf": 0.021919878222372596,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.004711339389905333
       },
       "encodings": {
         "Binary": {
@@ -2919,6 +3200,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8342857142857143,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.03951984985130801,
+          "min_samples_leaf": 0.016074963025466304,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.016481085307896135
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.040838066047936016,
@@ -3058,6 +3353,20 @@
           0.03280125763267279
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8657142857142857,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.030403564721976806,
+          "min_samples_leaf": 0.010142762143268333,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.008736913092434406
       },
       "encodings": {
         "Binary": {
@@ -3199,6 +3508,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6371428571428571,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.027915562071029097,
+          "min_samples_leaf": 0.03903595498833814,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.011654928047209977
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.011712878274265112,
@@ -3338,6 +3661,20 @@
           0.027825398463755847
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6685714285714285,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.04698655962097809,
+          "min_samples_leaf": 0.028376004335069878,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.0160560080781579
       },
       "encodings": {
         "Binary": {
@@ -3479,6 +3816,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7942857142857143,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.037508079331960695,
+          "min_samples_leaf": 0.01766392530751046,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.28204910457134247
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.014983680965314666,
@@ -3619,6 +3970,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6371428571428571,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.04332878860437339,
+          "min_samples_leaf": 0.032224428457810234,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.3180425465106964
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.055813583649467854,
@@ -3746,7 +4111,7 @@
           18,
           18
         ],
-        "threshold": 0.14879495650529861,
+        "threshold": 0.25645568668842317,
         "distance_q95_fit": [
           0.37665542364120486,
           0.6450509637594223,
@@ -3759,76 +4124,70 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7371428571428571,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.023572859249402188,
+          "min_samples_leaf": 0.04510468001624096,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.25645568668842317
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.03886916010153225,
-          "heldout_seven_class_probability_mse": 0.005035057478841374,
-          "heldout_seven_class_probability_rmse": 0.07095813891895258,
-          "heldout_top1_agreement": 0.6133333333333333,
-          "heldout_target_probability_mae": 0.09481856927517564,
-          "heldout_target_rest_accuracy": 0.62,
-          "heldout_target_rest_f1": 0.6815642458100558,
-          "cv_mean_absolute_error": 0.03785104082218652,
+          "heldout_seven_class_probability_mae": 0.03698672610994363,
+          "heldout_seven_class_probability_mse": 0.0043832627444067036,
+          "heldout_seven_class_probability_rmse": 0.06620621378999636,
+          "heldout_top1_agreement": 0.58,
+          "heldout_target_probability_mae": 0.09128024202080659,
+          "heldout_target_rest_accuracy": 0.58,
+          "heldout_target_rest_f1": 0.6701570680628273,
+          "cv_mean_absolute_error": 0.03635258480914978,
           "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.026890030187654346,
-            "min_samples_leaf": 0.029636508269275788
+            "max_depth": 6,
+            "min_samples_split": 0.038591327860401696,
+            "min_samples_leaf": 0.010161637728046066
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 6,
+          "tree_depth": 4,
+          "tree_leaves": 15,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.039256708203698684,
-          "heldout_seven_class_probability_mse": 0.00504953022662073,
-          "heldout_seven_class_probability_rmse": 0.07106004662692482,
-          "heldout_top1_agreement": 0.6266666666666667,
-          "heldout_target_probability_mae": 0.0931296321818442,
-          "heldout_target_rest_accuracy": 0.64,
-          "heldout_target_rest_f1": 0.7127659574468085,
-          "cv_mean_absolute_error": 0.0378706863441942,
+          "heldout_seven_class_probability_mae": 0.034471628970296445,
+          "heldout_seven_class_probability_mse": 0.004206586238191565,
+          "heldout_seven_class_probability_rmse": 0.06485820100952203,
+          "heldout_top1_agreement": 0.62,
+          "heldout_target_probability_mae": 0.07992373577388244,
+          "heldout_target_rest_accuracy": 0.6333333333333333,
+          "heldout_target_rest_f1": 0.6706586826347305,
+          "cv_mean_absolute_error": 0.03610134165579344,
           "best_params": {
             "max_depth": 6,
-            "min_samples_split": 0.034863602817891116,
-            "min_samples_leaf": 0.03530195428078356
+            "min_samples_split": 0.045035929561313484,
+            "min_samples_leaf": 0.02017765760914564
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 6,
-          "tree_leaves": 19,
+          "tree_leaves": 26,
           "feature_count": 16
         },
         "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.040397854120267356,
-          "heldout_seven_class_probability_mse": 0.0052945846447908975,
-          "heldout_seven_class_probability_rmse": 0.07276389657509345,
-          "heldout_top1_agreement": 0.6066666666666667,
-          "heldout_target_probability_mae": 0.10067577600635942,
-          "heldout_target_rest_accuracy": 0.6133333333333333,
-          "heldout_target_rest_f1": 0.6914893617021277,
-          "cv_mean_absolute_error": 0.03811740376442717,
-          "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.030739494566923046,
-            "min_samples_leaf": 0.04919753404235421
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 8,
-          "feature_count": 16
-        },
-        "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.04020934663064617,
-          "heldout_seven_class_probability_mse": 0.005187389159599443,
-          "heldout_seven_class_probability_rmse": 0.07202353198503558,
-          "heldout_top1_agreement": 0.66,
-          "heldout_target_probability_mae": 0.09848866258760523,
-          "heldout_target_rest_accuracy": 0.68,
-          "heldout_target_rest_f1": 0.7272727272727273,
-          "cv_mean_absolute_error": 0.037737442217108993,
+          "heldout_seven_class_probability_mae": 0.03725872217898512,
+          "heldout_seven_class_probability_mse": 0.004703988279793199,
+          "heldout_seven_class_probability_rmse": 0.06858562735583308,
+          "heldout_top1_agreement": 0.7,
+          "heldout_target_probability_mae": 0.09152012803851312,
+          "heldout_target_rest_accuracy": 0.7133333333333334,
+          "heldout_target_rest_f1": 0.7261146496815286,
+          "cv_mean_absolute_error": 0.037557539522760364,
           "best_params": {
             "max_depth": 5,
             "min_samples_split": 0.04464764281066532,
@@ -3837,27 +4196,47 @@
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 17,
-          "feature_count": 24
+          "tree_leaves": 16,
+          "feature_count": 16
         },
-        "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.0381882703191973,
-          "heldout_seven_class_probability_mse": 0.005072693867017266,
-          "heldout_seven_class_probability_rmse": 0.07122284652425277,
-          "heldout_top1_agreement": 0.6,
-          "heldout_target_probability_mae": 0.09128773470466249,
-          "heldout_target_rest_accuracy": 0.6133333333333333,
-          "heldout_target_rest_f1": 0.6704545454545454,
-          "cv_mean_absolute_error": 0.03802087202318813,
+        "Binary + Position + Distance": {
+          "heldout_seven_class_probability_mae": 0.03856166841977469,
+          "heldout_seven_class_probability_mse": 0.004895771607569349,
+          "heldout_seven_class_probability_rmse": 0.06996979067833024,
+          "heldout_top1_agreement": 0.6466666666666666,
+          "heldout_target_probability_mae": 0.0930966892730893,
+          "heldout_target_rest_accuracy": 0.66,
+          "heldout_target_rest_f1": 0.7017543859649122,
+          "cv_mean_absolute_error": 0.03805433856234628,
           "best_params": {
             "max_depth": 5,
-            "min_samples_split": 0.03623688423629937,
-            "min_samples_leaf": 0.03354636353636732
+            "min_samples_split": 0.03937647359274207,
+            "min_samples_leaf": 0.045119029181607526
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 20,
+          "tree_leaves": 16,
+          "feature_count": 24
+        },
+        "Binary + Position + Distance + Order": {
+          "heldout_seven_class_probability_mae": 0.037104356020900134,
+          "heldout_seven_class_probability_mse": 0.004595193038888855,
+          "heldout_seven_class_probability_rmse": 0.06778785318100032,
+          "heldout_top1_agreement": 0.7066666666666667,
+          "heldout_target_probability_mae": 0.0949896406564114,
+          "heldout_target_rest_accuracy": 0.7133333333333334,
+          "heldout_target_rest_f1": 0.7074829931972789,
+          "cv_mean_absolute_error": 0.03574122345126179,
+          "best_params": {
+            "max_depth": 4,
+            "min_samples_split": 0.033171139589215644,
+            "min_samples_leaf": 0.048114496980177626
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 4,
+          "tree_leaves": 11,
           "feature_count": 52
         }
       }
@@ -3898,6 +4277,20 @@
           0.44222622960805896
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7342857142857142,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.03471112058631204,
+          "min_samples_leaf": 0.01802771556282934,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.7864403247833252
       },
       "encodings": {
         "Binary": {
@@ -4039,6 +4432,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7885714285714286,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.02617423229967926,
+          "min_samples_leaf": 0.027992137267129513,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.017155117355287075
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.030683161800062867,
@@ -4179,6 +4586,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.582857142857143,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.012332561441518362,
+          "min_samples_leaf": 0.02322016543070727,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.03304129727184772
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.0033253431743964874,
@@ -4306,7 +4727,7 @@
           18,
           18
         ],
-        "threshold": 1.5021900296211241,
+        "threshold": 1.368830382823944,
         "distance_q95_fit": [
           0.003762335830833763,
           2.316378092765808,
@@ -4319,105 +4740,119 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6371428571428571,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.01961409555836427,
+          "min_samples_leaf": 0.01803993370520806,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 1.368830382823944
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.042211790635697174,
-          "heldout_seven_class_probability_mse": 0.008073411314775392,
-          "heldout_seven_class_probability_rmse": 0.08985216366218118,
-          "heldout_top1_agreement": 0.56,
-          "heldout_target_probability_mae": 0.13557557085361585,
-          "heldout_target_rest_accuracy": 0.56,
-          "heldout_target_rest_f1": 0.6597938144329897,
-          "cv_mean_absolute_error": 0.04044018204062539,
+          "heldout_seven_class_probability_mae": 0.03859247468452339,
+          "heldout_seven_class_probability_mse": 0.007211191853966342,
+          "heldout_seven_class_probability_rmse": 0.08491873676619514,
+          "heldout_top1_agreement": 0.5533333333333333,
+          "heldout_target_probability_mae": 0.12400152817330318,
+          "heldout_target_rest_accuracy": 0.5533333333333333,
+          "heldout_target_rest_f1": 0.6417112299465241,
+          "cv_mean_absolute_error": 0.03893238645980319,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.028999252015530313,
-            "min_samples_leaf": 0.0417686423666279
+            "max_depth": 6,
+            "min_samples_split": 0.04056998049225006,
+            "min_samples_leaf": 0.027226558215599758
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 9,
+          "tree_leaves": 12,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.036996347457818705,
-          "heldout_seven_class_probability_mse": 0.006937741140088604,
-          "heldout_seven_class_probability_rmse": 0.08329310379670458,
-          "heldout_top1_agreement": 0.6066666666666667,
-          "heldout_target_probability_mae": 0.11748344402120586,
-          "heldout_target_rest_accuracy": 0.6066666666666667,
-          "heldout_target_rest_f1": 0.6589595375722543,
-          "cv_mean_absolute_error": 0.03572796427271814,
+          "heldout_seven_class_probability_mae": 0.035618425703448184,
+          "heldout_seven_class_probability_mse": 0.005751473597635843,
+          "heldout_seven_class_probability_rmse": 0.07583847043312412,
+          "heldout_top1_agreement": 0.6266666666666667,
+          "heldout_target_probability_mae": 0.11250032832429468,
+          "heldout_target_rest_accuracy": 0.6266666666666667,
+          "heldout_target_rest_f1": 0.6853932584269663,
+          "cv_mean_absolute_error": 0.03626014922122182,
           "best_params": {
             "max_depth": 5,
-            "min_samples_split": 0.03239369978228564,
-            "min_samples_leaf": 0.022157073462953335
+            "min_samples_split": 0.034490379038038206,
+            "min_samples_leaf": 0.040431710064331154
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 18,
+          "tree_leaves": 13,
           "feature_count": 16
         },
         "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.03808526710172412,
-          "heldout_seven_class_probability_mse": 0.007361293333369845,
-          "heldout_seven_class_probability_rmse": 0.0857979797744087,
-          "heldout_top1_agreement": 0.6266666666666667,
-          "heldout_target_probability_mae": 0.12140008581238947,
-          "heldout_target_rest_accuracy": 0.6266666666666667,
-          "heldout_target_rest_f1": 0.6455696202531646,
-          "cv_mean_absolute_error": 0.03813749508501375,
+          "heldout_seven_class_probability_mae": 0.039038684933302245,
+          "heldout_seven_class_probability_mse": 0.00762563115494632,
+          "heldout_seven_class_probability_rmse": 0.08732485989079124,
+          "heldout_top1_agreement": 0.6533333333333333,
+          "heldout_target_probability_mae": 0.12367963433163467,
+          "heldout_target_rest_accuracy": 0.6533333333333333,
+          "heldout_target_rest_f1": 0.6578947368421053,
+          "cv_mean_absolute_error": 0.035753676248930645,
           "best_params": {
             "max_depth": 3,
-            "min_samples_split": 0.04364988763068754,
-            "min_samples_leaf": 0.03247706076226306
+            "min_samples_split": 0.04989427012515318,
+            "min_samples_leaf": 0.028950740844290793
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 3,
-          "tree_leaves": 8,
+          "tree_leaves": 7,
           "feature_count": 16
         },
         "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.03726028562130852,
-          "heldout_seven_class_probability_mse": 0.007697346408259268,
-          "heldout_seven_class_probability_rmse": 0.08773452232878041,
-          "heldout_top1_agreement": 0.62,
-          "heldout_target_probability_mae": 0.11881532446119669,
-          "heldout_target_rest_accuracy": 0.62,
-          "heldout_target_rest_f1": 0.6742857142857143,
-          "cv_mean_absolute_error": 0.035344831500779474,
+          "heldout_seven_class_probability_mae": 0.037986901489586535,
+          "heldout_seven_class_probability_mse": 0.007001943298999555,
+          "heldout_seven_class_probability_rmse": 0.08367761528030991,
+          "heldout_top1_agreement": 0.6,
+          "heldout_target_probability_mae": 0.12031130510965117,
+          "heldout_target_rest_accuracy": 0.6,
+          "heldout_target_rest_f1": 0.6907216494845361,
+          "cv_mean_absolute_error": 0.03564783380748872,
           "best_params": {
-            "max_depth": 6,
-            "min_samples_split": 0.03806031714533592,
-            "min_samples_leaf": 0.03873216127710599
+            "max_depth": 5,
+            "min_samples_split": 0.02302491504518128,
+            "min_samples_leaf": 0.046810283492202925
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 6,
-          "tree_leaves": 19,
+          "tree_depth": 5,
+          "tree_leaves": 13,
           "feature_count": 24
         },
         "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.03726028562130852,
-          "heldout_seven_class_probability_mse": 0.007697346408259268,
-          "heldout_seven_class_probability_rmse": 0.08773452232878041,
-          "heldout_top1_agreement": 0.62,
-          "heldout_target_probability_mae": 0.11881532446119669,
-          "heldout_target_rest_accuracy": 0.62,
-          "heldout_target_rest_f1": 0.6742857142857143,
-          "cv_mean_absolute_error": 0.03563013112502002,
+          "heldout_seven_class_probability_mae": 0.0377578384683804,
+          "heldout_seven_class_probability_mse": 0.0068031866988513085,
+          "heldout_seven_class_probability_rmse": 0.08248143244907491,
+          "heldout_top1_agreement": 0.66,
+          "heldout_target_probability_mae": 0.11972824481497549,
+          "heldout_target_rest_accuracy": 0.66,
+          "heldout_target_rest_f1": 0.7243243243243244,
+          "cv_mean_absolute_error": 0.03669428432447323,
           "best_params": {
             "max_depth": 6,
-            "min_samples_split": 0.03806031714533592,
-            "min_samples_leaf": 0.03873216127710599
+            "min_samples_split": 0.025422634253568048,
+            "min_samples_leaf": 0.04348066249083252
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 6,
-          "tree_leaves": 19,
+          "tree_leaves": 13,
           "feature_count": 52
         }
       }
@@ -4458,6 +4893,20 @@
           0.4989926725625992
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6342857142857143,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.029370535125958924,
+          "min_samples_leaf": 0.016387810558410414,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.26932103037834165
       },
       "encodings": {
         "Binary": {
@@ -4599,6 +5048,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.72,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.022113923996201178,
+          "min_samples_leaf": 0.04132239236151967,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.009867970086634158
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.019201477826446718,
@@ -4738,6 +5201,20 @@
           1.0988077402114869
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7228571428571428,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.03737211145500508,
+          "min_samples_leaf": 0.011731114215912424,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 1.121526288986206
       },
       "encodings": {
         "Binary": {
@@ -4879,6 +5356,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.5885714285714286,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.025263137303761923,
+          "min_samples_leaf": 0.02242310514441434,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 1.197511661052704
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.0604229896273322,
@@ -5018,6 +5509,20 @@
           0.8831810981035233
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.5914285714285714,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.016642565608233278,
+          "min_samples_leaf": 0.04813435674804439,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.3986458480358124
       },
       "encodings": {
         "Binary": {
@@ -5159,6 +5664,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8085714285714285,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.015306058349143536,
+          "min_samples_leaf": 0.01087280864998057,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.36787716448307034
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.04989184285291786,
@@ -5298,6 +5817,20 @@
           1.8418537497520446
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7542857142857142,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.010437693637970083,
+          "min_samples_leaf": 0.04099148385862549,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.3650508165359497
       },
       "encodings": {
         "Binary": {
@@ -5439,6 +5972,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6742857142857142,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.03838982361990371,
+          "min_samples_leaf": 0.019064468463481858,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 1.443858802318573
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.05011325673505175,
@@ -5578,6 +6125,20 @@
           1.2446311831474306
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6628571428571428,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.039315801038185924,
+          "min_samples_leaf": 0.017502867876668618,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.997395384311676
       },
       "encodings": {
         "Binary": {
@@ -5719,6 +6280,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7542857142857142,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.03491303623122146,
+          "min_samples_leaf": 0.013001312420273164,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.5310650646686554
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.03837207336493863,
@@ -5858,6 +6433,20 @@
           0.5030809670686722
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7028571428571427,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.0474181593945626,
+          "min_samples_leaf": 0.03781880602652502,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.2640013933181763
       },
       "encodings": {
         "Binary": {
@@ -5999,6 +6588,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6914285714285715,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.03642881467285462,
+          "min_samples_leaf": 0.04283587544018545,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.021330799907445908
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.0310578545735227,
@@ -6138,6 +6741,20 @@
           0.3121404603123665
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.62,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.0167062857429204,
+          "min_samples_leaf": 0.010009594131625906,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.5748538553714753
       },
       "encodings": {
         "Binary": {
@@ -6279,6 +6896,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7685714285714285,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.021223306302701483,
+          "min_samples_leaf": 0.010638710682584866,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 1.1174294352531433
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.03786776418916436,
@@ -6419,6 +7050,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6285714285714287,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.021050895523998962,
+          "min_samples_leaf": 0.035019326457373684,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.0171332199126482
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.012796828033645236,
@@ -6546,7 +7191,7 @@
           18,
           18
         ],
-        "threshold": 0.13484769165515897,
+        "threshold": 0.06802940368652344,
         "distance_q95_fit": [
           0.001942918705753982,
           0.06747687719762326,
@@ -6559,60 +7204,74 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6457142857142857,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.018921063366638933,
+          "min_samples_leaf": 0.016376792240626336,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.06802940368652344
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.0236110625463113,
-          "heldout_seven_class_probability_mse": 0.002175822009374602,
-          "heldout_seven_class_probability_rmse": 0.04664570729847069,
-          "heldout_top1_agreement": 0.7133333333333334,
-          "heldout_target_probability_mae": 0.06815039913271631,
-          "heldout_target_rest_accuracy": 0.7133333333333334,
-          "heldout_target_rest_f1": 0.7425149700598802,
-          "cv_mean_absolute_error": 0.02465459094131826,
+          "heldout_seven_class_probability_mae": 0.025805449293229397,
+          "heldout_seven_class_probability_mse": 0.002740221150582921,
+          "heldout_seven_class_probability_rmse": 0.05234712170294486,
+          "heldout_top1_agreement": 0.6266666666666667,
+          "heldout_target_probability_mae": 0.07764146900427611,
+          "heldout_target_rest_accuracy": 0.6266666666666667,
+          "heldout_target_rest_f1": 0.5409836065573771,
+          "cv_mean_absolute_error": 0.026097707315487495,
           "best_params": {
-            "max_depth": 2,
-            "min_samples_split": 0.017207420871875274,
-            "min_samples_leaf": 0.035647656179490624
+            "max_depth": 6,
+            "min_samples_split": 0.0352679930967854,
+            "min_samples_leaf": 0.0448990581280905
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 2,
-          "tree_leaves": 4,
+          "tree_depth": 3,
+          "tree_leaves": 5,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.022647213613448552,
-          "heldout_seven_class_probability_mse": 0.0019671269721187597,
-          "heldout_seven_class_probability_rmse": 0.044352305150000486,
-          "heldout_top1_agreement": 0.74,
-          "heldout_target_probability_mae": 0.06668828779561392,
-          "heldout_target_rest_accuracy": 0.74,
-          "heldout_target_rest_f1": 0.723404255319149,
-          "cv_mean_absolute_error": 0.023164301679970006,
+          "heldout_seven_class_probability_mae": 0.025230122395865928,
+          "heldout_seven_class_probability_mse": 0.0024853470123008255,
+          "heldout_seven_class_probability_rmse": 0.04985325478141649,
+          "heldout_top1_agreement": 0.6466666666666666,
+          "heldout_target_probability_mae": 0.07527656976070492,
+          "heldout_target_rest_accuracy": 0.6466666666666666,
+          "heldout_target_rest_f1": 0.7039106145251397,
+          "cv_mean_absolute_error": 0.024800194397382107,
           "best_params": {
-            "max_depth": 4,
-            "min_samples_split": 0.018786831506598548,
-            "min_samples_leaf": 0.025296355565183868
+            "max_depth": 6,
+            "min_samples_split": 0.0352679930967854,
+            "min_samples_leaf": 0.0448990581280905
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 4,
-          "tree_leaves": 14,
+          "tree_depth": 6,
+          "tree_leaves": 13,
           "feature_count": 16
         },
         "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.022148937224924274,
-          "heldout_seven_class_probability_mse": 0.00181164419391805,
-          "heldout_seven_class_probability_rmse": 0.042563413795395334,
-          "heldout_top1_agreement": 0.74,
-          "heldout_target_probability_mae": 0.06412044666461542,
-          "heldout_target_rest_accuracy": 0.74,
-          "heldout_target_rest_f1": 0.7111111111111111,
-          "cv_mean_absolute_error": 0.02225701230038153,
+          "heldout_seven_class_probability_mae": 0.02189914448666294,
+          "heldout_seven_class_probability_mse": 0.0018731351298345333,
+          "heldout_seven_class_probability_rmse": 0.04327973116638473,
+          "heldout_top1_agreement": 0.7333333333333333,
+          "heldout_target_probability_mae": 0.06305985628490515,
+          "heldout_target_rest_accuracy": 0.7333333333333333,
+          "heldout_target_rest_f1": 0.7402597402597403,
+          "cv_mean_absolute_error": 0.021620023787223615,
           "best_params": {
             "max_depth": 3,
-            "min_samples_split": 0.02721061170870047,
-            "min_samples_leaf": 0.010346109916022693
+            "min_samples_split": 0.023928036397384833,
+            "min_samples_leaf": 0.02408278990408678
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
@@ -6621,43 +7280,43 @@
           "feature_count": 16
         },
         "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.01991850392730194,
-          "heldout_seven_class_probability_mse": 0.0014701571340502355,
-          "heldout_seven_class_probability_rmse": 0.03834262815783805,
-          "heldout_top1_agreement": 0.82,
-          "heldout_target_probability_mae": 0.05463143545317692,
-          "heldout_target_rest_accuracy": 0.82,
-          "heldout_target_rest_f1": 0.8187919463087249,
-          "cv_mean_absolute_error": 0.020702303703284908,
+          "heldout_seven_class_probability_mae": 0.021190547634098462,
+          "heldout_seven_class_probability_mse": 0.0017250111352994995,
+          "heldout_seven_class_probability_rmse": 0.041533253367627,
+          "heldout_top1_agreement": 0.7733333333333333,
+          "heldout_target_probability_mae": 0.0590792703194123,
+          "heldout_target_rest_accuracy": 0.7733333333333333,
+          "heldout_target_rest_f1": 0.7702702702702703,
+          "cv_mean_absolute_error": 0.019938235752620596,
           "best_params": {
-            "max_depth": 4,
-            "min_samples_split": 0.011052560257478188,
-            "min_samples_leaf": 0.021444495973661555
+            "max_depth": 5,
+            "min_samples_split": 0.011788596874588829,
+            "min_samples_leaf": 0.02032784144870227
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 4,
-          "tree_leaves": 14,
+          "tree_depth": 5,
+          "tree_leaves": 19,
           "feature_count": 24
         },
         "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.02085668806959761,
-          "heldout_seven_class_probability_mse": 0.0015974984387666566,
-          "heldout_seven_class_probability_rmse": 0.03996871825273681,
-          "heldout_top1_agreement": 0.72,
-          "heldout_target_probability_mae": 0.057755980701250716,
-          "heldout_target_rest_accuracy": 0.72,
-          "heldout_target_rest_f1": 0.7272727272727273,
-          "cv_mean_absolute_error": 0.02067796415115123,
+          "heldout_seven_class_probability_mae": 0.021206889597711477,
+          "heldout_seven_class_probability_mse": 0.001741907328386984,
+          "heldout_seven_class_probability_rmse": 0.041736163316564975,
+          "heldout_top1_agreement": 0.7733333333333333,
+          "heldout_target_probability_mae": 0.05971996417958593,
+          "heldout_target_rest_accuracy": 0.7733333333333333,
+          "heldout_target_rest_f1": 0.7702702702702703,
+          "cv_mean_absolute_error": 0.02001067517950527,
           "best_params": {
-            "max_depth": 4,
-            "min_samples_split": 0.04427702784337282,
-            "min_samples_leaf": 0.03930679832977729
+            "max_depth": 5,
+            "min_samples_split": 0.025725189157999664,
+            "min_samples_leaf": 0.02352785146365791
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 4,
-          "tree_leaves": 14,
+          "tree_depth": 5,
+          "tree_leaves": 19,
           "feature_count": 52
         }
       }
@@ -6698,6 +7357,20 @@
           0.00022896660666447136
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6285714285714286,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.015496790649467167,
+          "min_samples_leaf": 0.026398478057168856,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.0021055003860965373
       },
       "encodings": {
         "Binary": {
@@ -6839,6 +7512,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8057142857142857,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.022789459378141114,
+          "min_samples_leaf": 0.0481285549268294,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.25136994719505307
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.034264077669709896,
@@ -6978,6 +7665,20 @@
           0.028310522064566614
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8257142857142858,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.03753940546182218,
+          "min_samples_leaf": 0.010169605532532381,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.009415578562766314
       },
       "encodings": {
         "Binary": {
@@ -7119,6 +7820,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6428571428571429,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.011636301351166788,
+          "min_samples_leaf": 0.04836416862525126,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.0327038299292326
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.06467301779483822,
@@ -7258,6 +7973,20 @@
           1.72979354262352
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7942857142857143,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.03136665688941696,
+          "min_samples_leaf": 0.012134036248273264,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 1.42368882894516
       },
       "encodings": {
         "Binary": {
@@ -7399,6 +8128,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8028571428571428,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.01173444204647601,
+          "min_samples_leaf": 0.033281213685064176,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.9067181646823883
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.02944999916540633,
@@ -7538,6 +8281,20 @@
           1.2014623522758485
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7485714285714286,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.010009520601354134,
+          "min_samples_leaf": 0.034652563945162085,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.0279903834685683
       },
       "encodings": {
         "Binary": {
@@ -7679,6 +8436,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6685714285714285,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.030007870438570096,
+          "min_samples_leaf": 0.01016363074875715,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 2.0270436525344846
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.03205655175446583,
@@ -7818,6 +8589,20 @@
           0.004924180731177331
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.03887829525609629,
+          "min_samples_leaf": 0.01856608363055558,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.0009729173500090837
       },
       "encodings": {
         "Binary": {
@@ -7959,6 +8744,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.62,
+        "best_parameters": {
+          "max_depth": 4,
+          "min_samples_split": 0.02342096402103049,
+          "min_samples_leaf": 0.03766479206828305,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.06436396762728691
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.006257039598466472,
@@ -8098,6 +8897,20 @@
           0.47799915075302124
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7914285714285715,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.016447630059511303,
+          "min_samples_leaf": 0.03212318511102718,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.066730497777462
       },
       "encodings": {
         "Binary": {
@@ -8239,6 +9052,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6799999999999999,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.04864923193034972,
+          "min_samples_leaf": 0.018955955121203204,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.21683504730463024
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.013624985810400074,
@@ -8378,6 +9205,20 @@
           0.513107991218567
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7514285714285714,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.045962082489327316,
+          "min_samples_leaf": 0.023381187821140573,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.22335535585880278
       },
       "encodings": {
         "Binary": {
@@ -8519,6 +9360,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6657142857142857,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.01293814303544949,
+          "min_samples_leaf": 0.018172446098993898,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.7432096600532532
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.05965893169855566,
@@ -8658,6 +9513,20 @@
           3.009372335327508e-06
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.5199999999999999,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.0358375465084511,
+          "min_samples_leaf": 0.014254809743811114,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 5.086263172415784e-06
       },
       "encodings": {
         "Binary": {
@@ -8799,6 +9668,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6514285714285715,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.015475670486896364,
+          "min_samples_leaf": 0.03387852085560697,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.3205502539873123
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.002317714706226948,
@@ -8926,7 +9809,7 @@
           18,
           18
         ],
-        "threshold": 0.03292335420846939,
+        "threshold": 0.0210765078663826,
         "distance_q95_fit": [
           0.05302857197821141,
           0.02662968970835209,
@@ -8939,36 +9822,110 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.5714285714285714,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.04030960522313334,
+          "min_samples_leaf": 0.039725298724996645,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.0210765078663826
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.02366671998897069,
-          "heldout_seven_class_probability_mse": 0.0018983419936926815,
-          "heldout_seven_class_probability_rmse": 0.043569966647826135,
-          "heldout_top1_agreement": 0.64,
-          "heldout_target_probability_mae": 0.0648311048446731,
-          "heldout_target_rest_accuracy": 0.64,
-          "heldout_target_rest_f1": 0.7096774193548387,
-          "cv_mean_absolute_error": 0.024204214197564473,
+          "heldout_seven_class_probability_mae": 0.025938692274254486,
+          "heldout_seven_class_probability_mse": 0.002250721259700323,
+          "heldout_seven_class_probability_rmse": 0.04744176703813132,
+          "heldout_top1_agreement": 0.5666666666666667,
+          "heldout_target_probability_mae": 0.0742260862460888,
+          "heldout_target_rest_accuracy": 0.5666666666666667,
+          "heldout_target_rest_f1": 0.644808743169399,
+          "cv_mean_absolute_error": 0.026003835836054735,
           "best_params": {
             "max_depth": 5,
-            "min_samples_split": 0.048379697055716125,
-            "min_samples_leaf": 0.03622962796626347
+            "min_samples_split": 0.039658188747745085,
+            "min_samples_leaf": 0.02173211576206929
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 9,
+          "tree_leaves": 13,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.02081969956752568,
-          "heldout_seven_class_probability_mse": 0.0013768585878262758,
-          "heldout_seven_class_probability_rmse": 0.03710604516552897,
-          "heldout_top1_agreement": 0.6733333333333333,
-          "heldout_target_probability_mae": 0.0545322081236288,
-          "heldout_target_rest_accuracy": 0.6733333333333333,
-          "heldout_target_rest_f1": 0.7167630057803468,
-          "cv_mean_absolute_error": 0.02295389767442803,
+          "heldout_seven_class_probability_mae": 0.023639846680061225,
+          "heldout_seven_class_probability_mse": 0.0018536345002028078,
+          "heldout_seven_class_probability_rmse": 0.04305385581109789,
+          "heldout_top1_agreement": 0.66,
+          "heldout_target_probability_mae": 0.06748165983827685,
+          "heldout_target_rest_accuracy": 0.66,
+          "heldout_target_rest_f1": 0.6165413533834586,
+          "cv_mean_absolute_error": 0.023230320304977743,
+          "best_params": {
+            "max_depth": 5,
+            "min_samples_split": 0.04847175137823329,
+            "min_samples_leaf": 0.018395293430528092
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 5,
+          "tree_leaves": 12,
+          "feature_count": 16
+        },
+        "Binary + Distance": {
+          "heldout_seven_class_probability_mae": 0.0264388101914318,
+          "heldout_seven_class_probability_mse": 0.0023859687304700608,
+          "heldout_seven_class_probability_rmse": 0.048846378888000086,
+          "heldout_top1_agreement": 0.52,
+          "heldout_target_probability_mae": 0.07753308827770344,
+          "heldout_target_rest_accuracy": 0.52,
+          "heldout_target_rest_f1": 0.5,
+          "cv_mean_absolute_error": 0.02552932576494113,
+          "best_params": {
+            "max_depth": 3,
+            "min_samples_split": 0.031875260768199354,
+            "min_samples_leaf": 0.048300273417371906
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 3,
+          "tree_leaves": 7,
+          "feature_count": 16
+        },
+        "Binary + Position + Distance": {
+          "heldout_seven_class_probability_mae": 0.024434187535378925,
+          "heldout_seven_class_probability_mse": 0.0019955379249895094,
+          "heldout_seven_class_probability_rmse": 0.0446714441784627,
+          "heldout_top1_agreement": 0.5866666666666667,
+          "heldout_target_probability_mae": 0.07338265105403889,
+          "heldout_target_rest_accuracy": 0.5866666666666667,
+          "heldout_target_rest_f1": 0.5921052631578947,
+          "cv_mean_absolute_error": 0.024280809283690176,
+          "best_params": {
+            "max_depth": 6,
+            "min_samples_split": 0.029415025948913646,
+            "min_samples_leaf": 0.042011218755552006
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 6,
+          "tree_leaves": 17,
+          "feature_count": 24
+        },
+        "Binary + Position + Distance + Order": {
+          "heldout_seven_class_probability_mae": 0.025268906664628638,
+          "heldout_seven_class_probability_mse": 0.002066333814720972,
+          "heldout_seven_class_probability_rmse": 0.04545694462588717,
+          "heldout_top1_agreement": 0.5933333333333334,
+          "heldout_target_probability_mae": 0.07545907303577741,
+          "heldout_target_rest_accuracy": 0.5933333333333334,
+          "heldout_target_rest_f1": 0.5343511450381679,
+          "cv_mean_absolute_error": 0.024179694230902812,
           "best_params": {
             "max_depth": 6,
             "min_samples_split": 0.04623167748302477,
@@ -8977,67 +9934,7 @@
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 6,
-          "tree_leaves": 19,
-          "feature_count": 16
-        },
-        "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.024494829715121326,
-          "heldout_seven_class_probability_mse": 0.002009145221024776,
-          "heldout_seven_class_probability_rmse": 0.04482348961230904,
-          "heldout_top1_agreement": 0.6066666666666667,
-          "heldout_target_probability_mae": 0.06880967486189139,
-          "heldout_target_rest_accuracy": 0.6066666666666667,
-          "heldout_target_rest_f1": 0.6289308176100629,
-          "cv_mean_absolute_error": 0.02455662361739385,
-          "best_params": {
-            "max_depth": 3,
-            "min_samples_split": 0.020675723220722447,
-            "min_samples_leaf": 0.03627651712192795
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 3,
-          "tree_leaves": 6,
-          "feature_count": 16
-        },
-        "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.022660341133104223,
-          "heldout_seven_class_probability_mse": 0.001639245406265141,
-          "heldout_seven_class_probability_rmse": 0.04048759570862588,
-          "heldout_top1_agreement": 0.6333333333333333,
-          "heldout_target_probability_mae": 0.06566140869372072,
-          "heldout_target_rest_accuracy": 0.6333333333333333,
-          "heldout_target_rest_f1": 0.60431654676259,
-          "cv_mean_absolute_error": 0.022328899700795435,
-          "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.022911688914072647,
-            "min_samples_leaf": 0.031276740191683965
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 15,
-          "feature_count": 24
-        },
-        "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.020408950154573485,
-          "heldout_seven_class_probability_mse": 0.0012327448352138068,
-          "heldout_seven_class_probability_rmse": 0.03511046617767709,
-          "heldout_top1_agreement": 0.6666666666666666,
-          "heldout_target_probability_mae": 0.0544121329375826,
-          "heldout_target_rest_accuracy": 0.6666666666666666,
-          "heldout_target_rest_f1": 0.5833333333333334,
-          "cv_mean_absolute_error": 0.022393818387702758,
-          "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.04509878221059028,
-            "min_samples_leaf": 0.010724108718598685
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 14,
+          "tree_leaves": 20,
           "feature_count": 52
         }
       }
@@ -9078,6 +9975,20 @@
           0.2971856534481049
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6371428571428572,
+        "best_parameters": {
+          "max_depth": 6,
+          "min_samples_split": 0.02246487578849788,
+          "min_samples_leaf": 0.031482166105502724,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.07223014906048772
       },
       "encodings": {
         "Binary": {
@@ -9219,6 +10130,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.64,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.020850082501078636,
+          "min_samples_leaf": 0.010905836165724771,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.10383292809128761
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.014123134304352124,
@@ -9358,6 +10283,20 @@
           0.0308893027715385
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.8171428571428571,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.04204868099305279,
+          "min_samples_leaf": 0.012423409387378466,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.012365228496491909
       },
       "encodings": {
         "Binary": {
@@ -9499,6 +10438,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7514285714285713,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.04337484941953202,
+          "min_samples_leaf": 0.015061876128001753,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.1229248471558094
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.0061570189200267226,
@@ -9639,6 +10592,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.6085714285714285,
+        "best_parameters": {
+          "max_depth": 3,
+          "min_samples_split": 0.03961242539957804,
+          "min_samples_leaf": 0.011958652093190424,
+          "tau_quantile": 0.3
+        },
+        "selected_threshold_quantile": 0.3,
+        "selected_threshold": 0.012568492256104945
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.02842853301977811,
@@ -9766,7 +10733,7 @@
           18,
           18
         ],
-        "threshold": 0.0966796576976776,
+        "threshold": 0.050080565735697746,
         "distance_q95_fit": [
           0.004576471215113998,
           0.2359837323427202,
@@ -9779,60 +10746,54 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.011980158580811712,
+          "min_samples_leaf": 0.04878779756224854,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.050080565735697746
+      },
       "encodings": {
         "Binary": {
-          "heldout_seven_class_probability_mae": 0.034364118540304925,
-          "heldout_seven_class_probability_mse": 0.005483324347220402,
-          "heldout_seven_class_probability_rmse": 0.07404947229535401,
-          "heldout_top1_agreement": 0.7133333333333334,
-          "heldout_target_probability_mae": 0.09915422805574141,
-          "heldout_target_rest_accuracy": 0.7133333333333334,
-          "heldout_target_rest_f1": 0.7114093959731543,
-          "cv_mean_absolute_error": 0.032718035416705114,
+          "heldout_seven_class_probability_mae": 0.03608363295130017,
+          "heldout_seven_class_probability_mse": 0.00566758366742986,
+          "heldout_seven_class_probability_rmse": 0.0752833558459628,
+          "heldout_top1_agreement": 0.68,
+          "heldout_target_probability_mae": 0.09985558217774083,
+          "heldout_target_rest_accuracy": 0.68,
+          "heldout_target_rest_f1": 0.7108433734939759,
+          "cv_mean_absolute_error": 0.032851975321123106,
           "best_params": {
-            "max_depth": 5,
-            "min_samples_split": 0.036152411322659214,
-            "min_samples_leaf": 0.03152081830364338
+            "max_depth": 3,
+            "min_samples_split": 0.034426764125484066,
+            "min_samples_leaf": 0.03115202090271245
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 4,
-          "tree_leaves": 10,
+          "tree_depth": 3,
+          "tree_leaves": 8,
           "feature_count": 8
         },
         "Binary + Position": {
-          "heldout_seven_class_probability_mae": 0.031336104518726246,
-          "heldout_seven_class_probability_mse": 0.004355931093204932,
-          "heldout_seven_class_probability_rmse": 0.06599947797676078,
-          "heldout_top1_agreement": 0.78,
-          "heldout_target_probability_mae": 0.0869896149214645,
-          "heldout_target_rest_accuracy": 0.78,
-          "heldout_target_rest_f1": 0.7950310559006211,
-          "cv_mean_absolute_error": 0.0306754288009628,
-          "best_params": {
-            "max_depth": 6,
-            "min_samples_split": 0.03718292201982789,
-            "min_samples_leaf": 0.049769658426514894
-          },
-          "search_method": "Optuna TPE Bayesian optimization",
-          "search_trials": 20,
-          "tree_depth": 5,
-          "tree_leaves": 13,
-          "feature_count": 16
-        },
-        "Binary + Distance": {
-          "heldout_seven_class_probability_mae": 0.034026592859751965,
-          "heldout_seven_class_probability_mse": 0.0052136636353365415,
-          "heldout_seven_class_probability_rmse": 0.07220570362053501,
+          "heldout_seven_class_probability_mae": 0.032897017557571614,
+          "heldout_seven_class_probability_mse": 0.004461022849690193,
+          "heldout_seven_class_probability_rmse": 0.06679088897215094,
           "heldout_top1_agreement": 0.68,
-          "heldout_target_probability_mae": 0.09522893767926684,
+          "heldout_target_probability_mae": 0.09186710079158882,
           "heldout_target_rest_accuracy": 0.68,
-          "heldout_target_rest_f1": 0.7176470588235294,
-          "cv_mean_absolute_error": 0.033723664905100495,
+          "heldout_target_rest_f1": 0.6129032258064516,
+          "cv_mean_absolute_error": 0.03127730064908738,
           "best_params": {
             "max_depth": 3,
-            "min_samples_split": 0.04412283245330639,
-            "min_samples_leaf": 0.03968070861746907
+            "min_samples_split": 0.013882902958095331,
+            "min_samples_leaf": 0.016707542833061688
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
@@ -9840,44 +10801,64 @@
           "tree_leaves": 8,
           "feature_count": 16
         },
-        "Binary + Position + Distance": {
-          "heldout_seven_class_probability_mae": 0.033330151849255876,
-          "heldout_seven_class_probability_mse": 0.004653717696674676,
-          "heldout_seven_class_probability_rmse": 0.06821816251318029,
-          "heldout_top1_agreement": 0.7133333333333334,
-          "heldout_target_probability_mae": 0.0932295128936876,
-          "heldout_target_rest_accuracy": 0.7133333333333334,
-          "heldout_target_rest_f1": 0.7700534759358288,
-          "cv_mean_absolute_error": 0.03199390030910235,
+        "Binary + Distance": {
+          "heldout_seven_class_probability_mae": 0.036560946871431625,
+          "heldout_seven_class_probability_mse": 0.005473230874248572,
+          "heldout_seven_class_probability_rmse": 0.07398128732489434,
+          "heldout_top1_agreement": 0.7066666666666667,
+          "heldout_target_probability_mae": 0.10114697306787339,
+          "heldout_target_rest_accuracy": 0.7066666666666667,
+          "heldout_target_rest_f1": 0.7283950617283951,
+          "cv_mean_absolute_error": 0.03286995860939716,
           "best_params": {
-            "max_depth": 2,
-            "min_samples_split": 0.04951493164368943,
-            "min_samples_leaf": 0.014199866565934891
+            "max_depth": 3,
+            "min_samples_split": 0.023650005484495876,
+            "min_samples_leaf": 0.043455373221058705
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
-          "tree_depth": 2,
-          "tree_leaves": 4,
+          "tree_depth": 3,
+          "tree_leaves": 7,
+          "feature_count": 16
+        },
+        "Binary + Position + Distance": {
+          "heldout_seven_class_probability_mae": 0.03254185601442004,
+          "heldout_seven_class_probability_mse": 0.00426893073029905,
+          "heldout_seven_class_probability_rmse": 0.06533705480276143,
+          "heldout_top1_agreement": 0.7133333333333334,
+          "heldout_target_probability_mae": 0.09041121284453929,
+          "heldout_target_rest_accuracy": 0.7133333333333334,
+          "heldout_target_rest_f1": 0.6861313868613139,
+          "cv_mean_absolute_error": 0.029906904454637572,
+          "best_params": {
+            "max_depth": 4,
+            "min_samples_split": 0.03312947554746466,
+            "min_samples_leaf": 0.010928766088178915
+          },
+          "search_method": "Optuna TPE Bayesian optimization",
+          "search_trials": 20,
+          "tree_depth": 4,
+          "tree_leaves": 14,
           "feature_count": 24
         },
         "Binary + Position + Distance + Order": {
-          "heldout_seven_class_probability_mae": 0.03203714107477889,
-          "heldout_seven_class_probability_mse": 0.004111386402275813,
-          "heldout_seven_class_probability_rmse": 0.06412009359222594,
-          "heldout_top1_agreement": 0.74,
-          "heldout_target_probability_mae": 0.09216244411534666,
-          "heldout_target_rest_accuracy": 0.74,
-          "heldout_target_rest_f1": 0.7417218543046358,
-          "cv_mean_absolute_error": 0.031558482070983315,
+          "heldout_seven_class_probability_mae": 0.03301387177489627,
+          "heldout_seven_class_probability_mse": 0.004465491889997231,
+          "heldout_seven_class_probability_rmse": 0.06682433606102818,
+          "heldout_top1_agreement": 0.7466666666666667,
+          "heldout_target_probability_mae": 0.09229554610553344,
+          "heldout_target_rest_accuracy": 0.7466666666666667,
+          "heldout_target_rest_f1": 0.7790697674418605,
+          "cv_mean_absolute_error": 0.03202652807302371,
           "best_params": {
             "max_depth": 5,
-            "min_samples_split": 0.039911055078287086,
-            "min_samples_leaf": 0.041681264165617966
+            "min_samples_split": 0.049538785595846964,
+            "min_samples_leaf": 0.03743770811549303
           },
           "search_method": "Optuna TPE Bayesian optimization",
           "search_trials": 20,
           "tree_depth": 5,
-          "tree_leaves": 17,
+          "tree_leaves": 13,
           "feature_count": 52
         }
       }
@@ -9918,6 +10899,20 @@
           0.04872832801192999
         ],
         "order_pair_count": 28
+      },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.76,
+        "best_parameters": {
+          "max_depth": 5,
+          "min_samples_split": 0.014322872366778806,
+          "min_samples_leaf": 0.0471382862652332,
+          "tau_quantile": 0.7
+        },
+        "selected_threshold_quantile": 0.7,
+        "selected_threshold": 0.04959559962153435
       },
       "encodings": {
         "Binary": {
@@ -10059,6 +11054,20 @@
         ],
         "order_pair_count": 28
       },
+      "shapelet_classifier_search": {
+        "method": "Optuna TPE Bayesian optimization",
+        "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+        "trials": 20,
+        "best_cv_accuracy": 0.7085714285714285,
+        "best_parameters": {
+          "max_depth": 2,
+          "min_samples_split": 0.03326492983474979,
+          "min_samples_leaf": 0.0297843787485901,
+          "tau_quantile": 0.5
+        },
+        "selected_threshold_quantile": 0.5,
+        "selected_threshold": 0.11031516641378403
+      },
       "encodings": {
         "Binary": {
           "heldout_seven_class_probability_mae": 0.039556856321974386,
@@ -10163,7 +11172,7 @@
       }
     }
   ],
-  "runtime_seconds": 684.6078398227692,
+  "runtime_seconds": 680.0132212638855,
   "limitations": [
     "Results apply to this balanced subset of test cases stratified by true dataset class, not the full test set; misclassified cases are included and explained according to the black-box prediction.",
     "Pairwise order features are descriptive precedence indicators, not causal evidence."

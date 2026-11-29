@@ -35,6 +35,42 @@
   "vae_zero_baseline_mse": 0.9895831942558289,
   "seed": 17,
   "lasts_surrogate_label_mode": "target class vs. rest",
+  "tree_search": {
+    "method": "Optuna TPE Bayesian optimization",
+    "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+    "trials": 20,
+    "tree_parameter_space": {
+      "max_depth": {
+        "type": "integer",
+        "low": 2,
+        "high": 6
+      },
+      "min_samples_split": {
+        "type": "float",
+        "low": 0.01,
+        "high": 0.05
+      },
+      "min_samples_leaf": {
+        "type": "float",
+        "low": 0.01,
+        "high": 0.05
+      }
+    },
+    "threshold_quantiles": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "cv_rule": "5-fold StratifiedKFold(shuffle=True) maximizing accuracy",
+    "best_cv_accuracy": 0.5628571428571428,
+    "best_parameters": {
+      "max_depth": 4,
+      "min_samples_split": 0.02131952643427965,
+      "min_samples_leaf": 0.021909028732070866,
+      "tau_quantile": 0.7
+    },
+    "selected_threshold_quantile": 0.7
+  },
   "counterfactual_search_threshold": 0.03125,
   "vae_reconstruction_objective": "sum squared error over sequence + KL divergence",
   "local_target_rest_counts": [
@@ -43,14 +79,14 @@
   ],
   "local_fit_size": 350,
   "local_holdout_size": 150,
-  "heldout_target_rest_accuracy": 0.62,
-  "heldout_target_rest_f1": 0.5581395348837209,
-  "heldout_target_probability_mae": 0.09586230839853509,
+  "heldout_target_rest_accuracy": 0.6333333333333333,
+  "heldout_target_rest_f1": 0.5528455284552846,
+  "heldout_target_probability_mae": 0.07645492627326202,
   "surrogate_tree_depth": 4,
-  "surrogate_tree_leaves": 14,
+  "surrogate_tree_leaves": 10,
   "shapelet_count": 8,
-  "shapelet_threshold": 0.004104190273210406,
-  "lasts_explanation": "factual_rule: { 6 is not-contained } --> { Class 4 }\ncounterfactual_rule: { 6 is contained, 2 is not-contained } --> { not Class 4 }",
-  "runtime_seconds": 4.350522994995117,
+  "shapelet_threshold": 0.006168789323419332,
+  "lasts_explanation": "factual_rule: { 6 is not-contained } --> { Class 4 }\ncounterfactual_rule: { 6 is contained, 5 is not-contained } --> { not Class 4 }",
+  "runtime_seconds": 4.27134895324707,
   "note": "Single-case feasibility pilot using the original LASTS binary shapelet-tree surrogate. This is not the proposed multiclass regression-tree or position/distance extension; one case is insufficient for a comparative conclusion."
 }

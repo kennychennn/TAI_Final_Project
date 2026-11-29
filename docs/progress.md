@@ -1,134 +1,96 @@
 # 研究進度紀錄
 
-**更新日期：2026-11-29**
+**更新日期：2026-11-29**  
 **專案：** LASTS 時間序列局部解釋延伸研究  
 **資料集：** UCR/UEA ElectricDevices
 
-## 1. 研究問題與動機
+## 研究問題
 
-研究探討：在 LASTS 的局部時間序列解釋中，加入子序列的位置、距離與成對先後順序資訊，能否改善代理模型對黑箱多類別機率輸出的忠實度，並產生更具時間語意的規則。
+在 LASTS 的局部時間序列解釋中，加入子序列位置、距離及成對先後順序，能否讓代理模型更忠實地近似黑箱模型的多類別機率輸出，並讓規則呈現更具時間語意的內容？
 
-原始 LASTS 以子序列是否出現的二元特徵建立局部分類樹，解釋目標類別相對於其他類別的決策。這種表示無法直接區分相同子序列組合在不同位置或不同先後次序下的樣本，也沒有完整呈現所有類別的預測機率。本專案因此分開研究兩項變化：以多輸出回歸樹近似七類機率，以及在固定回歸樹架構下比較不同子序列表示。
+研究分成兩個方法變化：
 
-## 2. 方法與實驗設計
+1. 將原始 LASTS 的目標類別對其餘類別的二元分類樹，與預測七類黑箱機率的多輸出回歸樹比較。
+2. 固定多輸出回歸樹，消融比較 Binary、位置、距離與順序特徵。
 
-### 黑箱與局部樣本
+順序特徵用來表達子序列的先後關係，是描述性解釋資訊，不表示因果作用。
 
-- 資料採用 ElectricDevices 官方訓練／測試切分；序列長度為 96，類別數為 7。
-- 黑箱分類器為一維 CNN，輸出七類預測機率。
-- 使用 VAE 與 LASTS 的 latent-neighborhood 流程產生局部解碼時間序列。
-- 消融實驗從測試集按真實類別分層抽取 70 個案例，每類 10 個。若黑箱對案例分類錯誤，解釋目標仍是黑箱預測類別；VAE 重建需維持該黑箱預測類別。
-- 每個案例產生 500 個局部樣本：350 個用於擬合，150 個留出評估。五種表示共用同一組局部樣本及切分。
+## 資料與局部樣本
 
-### 代理模型與表示方式
+- 使用 ElectricDevices 官方訓練／測試切分；每個單變量序列長度為 96，共 7 類。
+- 一維 CNN 輸出七類預測機率；VAE 與 LASTS latent-neighborhood 流程為測試個案產生局部解碼樣本。
+- 消融實驗從官方測試集按真實類別分層抽取 70 個案例，每類 10 個。解釋目標依黑箱預測，而非直接使用真實標籤。
+- 每個案例產生 500 個局部時間序列，按目標類別對其餘類別分層切成 350 個 fitting samples 和 150 個 held-out samples。五種表示共用同一案例的樣本及切分。
 
-消融實驗固定使用多輸出 `DecisionTreeRegressor` 預測七類黑箱機率，使用相同的交叉驗證與樹參數搜尋流程。每個案例共用同一批 fit-only shapelet 模板、存在門檻與距離尺度；距離尺度以 fitting samples 的第 95 百分位數估計。
+## 表示方式與代理模型
 
-目前預設隨機種子為 17；CNN 最多訓練 25 epochs、VAE 最多 100 epochs，latent dimension 為 8。回歸樹改以 Optuna 的 TPE Bayesian search 調參：每個案例、每種表示預設搜尋 20 組參數，透過五折交叉驗證最小化 MAE；搜尋範圍為 `max_depth ∈ [2, 6]`、`min_samples_split ∈ [0.01, 0.05]`、`min_samples_leaf ∈ [0.01, 0.05]`。原始 LASTS 分類樹仍保留其 GridSearchCV，作為原方法基準。表示消融的配對 bootstrap 以案例為單位重抽 10,000 次；GridSearch 與 TPE 的搜尋策略比較重抽 20,000 次。
+比較以下五種 shapelet 特徵：
 
-比較五種表示：
-
-1. **Binary**：子序列是否達到存在門檻。
-2. **Binary + Position**：加入最佳匹配起點的正規化位置。
-3. **Binary + Distance**：加入正規化的最小匹配距離。
+1. **Binary**：子序列是否符合存在門檻。
+2. **Binary + Position**：加上最佳匹配起點的正規化位置。
+3. **Binary + Distance**：加上最小匹配距離的 fit-set 正規化值。
 4. **Binary + Position + Distance**。
-5. **Binary + Position + Distance + Order**：對 8 個子序列形成 28 個配對特徵；若兩者皆出現，以 +1／−1 表示哪個先出現，否則為 0。
+5. **Binary + Position + Distance + Order**：每一對子序列以 +1／−1 記錄誰先出現；任一子序列不存在或位置相同時記為 0。
 
-順序特徵的主要方法價值，是將「哪個子序列先出現」直接寫成代理樹可使用的特徵，讓規則能表達時間先後關係。它是局部描述性關係，不是因果證據。當位置特徵已同時存在時，先後次序原則上可由兩個位置推得；成對順序特徵的研究重點，是檢驗顯式編碼能否讓代理樹更容易近似及表達這種關係。
+對每個案例，shapelet 模板只用 350 個 fitting samples 學習。shapelet 門檻由 Bayesian 搜尋選定，五個表示再共用相同門檻與模板。每種表示各自訓練一個 `DecisionTreeRegressor`，同時預測七類黑箱機率。
 
-### 評估指標
+## Bayesian 搜尋範圍與交叉驗證
 
-- **主要指標：** 留出樣本上，代理模型與黑箱七類機率向量的 MAE。
-- **補充指標：** 相同預測上的 MSE；平方誤差會更強烈懲罰較大的機率差距。
-- **其他結果：** Top-1 類別一致率、目標類別機率 MAE、樹深與葉節點數。
-- **配對比較：** 以 70 個案例為單位比較各表示的 MAE／MSE 差異，並以案例層級 bootstrap 計算 95% 區間。
-- 樹的超參數搜尋仍以五折交叉驗證 MAE 為準，因此 MSE 是相同模型預測的次要評估指標，並非另以 MSE 調參的模型。
+所有分類樹與回歸樹超參數搜尋都使用 Optuna TPE Bayesian sampler，預設 20 個 trials（前 8 個為 TPE startup trials）；不使用有限網格搜尋。共同樹參數範圍為：
 
-## 3. 目前完成項目
+| 參數 | 搜尋範圍 | 型態 |
+|---|---:|---|
+| `max_depth` | 2–6（含端點） | 整數 |
+| `min_samples_split` | 0.01–0.05（含端點） | 連續比例 |
+| `min_samples_leaf` | 0.01–0.05（含端點） | 連續比例 |
 
-- 完成原始 LASTS 的單案例可行性試跑。
-- 完成固定 Binary 特徵、改用七輸出回歸樹的原型。
-- 完成 70 個案例、五種表示的消融實驗。
-- 加入逐案例與彙總 MSE、配對 MSE 差異與信賴區間。
-- 將資料、程式、第三方原始碼、實驗輸出與文件整理至標準研究目錄。執行方式與檔案說明見 [`README.md`](../README.md)。
-- 將回歸樹的超參數搜尋改為 Optuna TPE Bayesian search，包含單案例多輸出回歸樹與五種表示消融程式。
-- 以 TPE 重跑完整 70 案例消融，並與舊 GridSearchCV 執行配對比較。兩次執行的案例、局部時間序列、黑箱機率／標籤及 fit／hold-out 切分逐項完全相同。
-- 保存 GridSearch 舊結果於 `results/encoding_ablation/gridsearch_prior/`；目前主結果檔是 TPE 執行結果。
+比例以當次 fitting rows 數量計算。
 
-## 4. 初步結果
+### LASTS 分類樹及存在門檻
 
-以下是 TPE Bayesian search 執行所得的 70 個案例平均留出誤差；Top-1 為代理樹與黑箱預測類別的一致率。樹深與葉節點數是平均值。
+- 搜尋目標：最大化目標類別對其餘類別的分類準確率。
+- 門檻分位數候選：`{0.3, 0.5, 0.7}`，與三個樹參數一併由 TPE 搜尋。
+- CV：僅用 fitting partition 做 5-fold `StratifiedKFold(shuffle=True)`；每折的門檻分位數以該折 training rows 的 shapelet 距離估計，再用該門檻評分 validation fold。
+- shapelet 模板先在完整 fitting partition 學習並固定，因此 CV 的樹分數代表「給定此批 fit-only shapelet 模板」下的門檻與樹參數表現。held-out rows 不會參與模板、門檻或樹參數選擇。
+- 選出最佳 trial 後，以完整 fitting partition 重估門檻並重訓分類樹。
 
-| 子序列表示 | MAE ↓ | MSE ↓ | Top-1 一致率 | 平均深度 | 平均葉數 | MSE 相對 Binary |
-|---|---:|---:|---:|---:|---:|---:|
-| Binary | 0.027688 | 0.004582 | 70.3% | 3.64 | 8.81 | 基準 |
-| Binary + Position | 0.026234 | 0.004306 | 73.0% | 4.54 | 14.60 | −6.02% |
-| Binary + Distance | 0.026372 | 0.004401 | 72.5% | 4.41 | 14.59 | −3.95% |
-| Binary + Position + Distance | 0.025447 | 0.004160 | **74.5%** | 4.84 | 16.66 | −9.22% |
-| Binary + Position + Distance + Order | **0.025253** | **0.004045** | 74.4% | 4.84 | 15.91 | **−11.72%** |
+### 多輸出回歸樹
 
-相較 Binary，Binary + Position + Distance + Order 的平均 MAE 降低 8.79%、MSE 降低 11.72%；其 MAE 配對差異為 −0.002435（95% bootstrap 區間：−0.003275 至 −0.001684），MSE 差異為 −0.000537（區間：−0.000802 至 −0.000300）。距離單獨加入的 MSE 差異區間跨 0，改善證據較不明確。
+- 搜尋目標：最小化七類機率輸出的平均 MAE。
+- CV：僅用 fitting partition 做 5-fold `KFold(shuffle=True)`；依五折平均 MAE 選出 trial，再用完整 fitting partition 重訓回歸樹。
+- 同一案例中的五種表示使用相同局部樣本、切分、shapelet 模板、存在門檻與樹參數範圍；每個表示各自進行 TPE 搜尋。
 
-加入順序特徵後，相較 Position + Distance，MAE 平均差異為 −0.000194（95% bootstrap 區間：−0.000596 至 0.000152），MSE 平均差異為 −0.000114（區間：−0.000334 至 0.000064）；兩個區間都跨 0，尚無充分證據說明順序特徵會進一步降低機率誤差。Top-1 一致率也沒有隨加入順序而增加（74.5% 降至 74.4%）。順序特徵仍可作為直接表達先後關係的解釋表示，但此效益需以規則案例分析另行驗證。
+所有 CV 隨機切分都由固定 seed 與個案索引決定。150 個 held-out samples 只用於最終計算 fidelity 與分類一致率，不能用來選參數。
 
-### 搜尋策略比較：GridSearchCV vs. TPE Bayesian search
+## 評估指標
 
-兩次執行沿用完全相同的 70 個案例與留出資料。GridSearchCV 評估 12 組離散參數組合；TPE 搜尋 20 次，參數範圍相近但在範圍內連續取值。下表的差異為 `TPE − GridSearchCV`；誤差差異小於 0 代表 TPE 較好。MAE、MSE 的 95% 案例層級配對 bootstrap 區間在五種表示下都跨 0；Top-1 差異也都很小，未顯示搜尋策略帶來穩定的驗證指標改善。
+- **主要 fidelity：** held-out 七類機率向量的 MAE。
+- **次要 fidelity：** 相同預測上的 MSE；平方誤差對較大的機率差距懲罰更重。
+- **分類一致性：** surrogate 與黑箱的 Top-1 類別一致率；LASTS 二元基準另報 target/rest accuracy、F1 和目標類別機率 MAE。
+- **複雜度：** 樹深、葉節點數與規則長度，用來觀察忠實度與簡潔度的取捨。
+- **配對比較：** 以個案為單位比較表示之間的 MAE／MSE，使用案例層級 bootstrap 信賴區間。
 
-| 子序列表示 | Δ MAE（95% CI） | Δ MSE（95% CI） | Δ Top-1 |
-|---|---:|---:|---:|
-| Binary | −0.000046 [−0.000156, 0.000058] | −0.000022 [−0.000056, 0.000009] | −0.13 pp |
-| Binary + Position | −0.000120 [−0.000372, 0.000115] | −0.000032 [−0.000112, 0.000049] | +0.34 pp |
-| Binary + Distance | +0.000095 [−0.000173, 0.000390] | +0.000010 [−0.000113, 0.000140] | −0.38 pp |
-| Binary + Position + Distance | −0.000135 [−0.000349, 0.000066] | −0.000015 [−0.000104, 0.000075] | +0.18 pp |
-| Binary + Position + Distance + Order | +0.000161 [−0.000024, 0.000352] | +0.000070 [−0.000006, 0.000156] | −0.31 pp |
+## Bayesian 執行結果
 
-GridSearch 執行時間約 671 秒，TPE 約 685 秒。TPE 每臂以 20 次 trial、五折 CV 搜尋，GridSearch 為 12 組參數、五折 CV；因此目前比較的是兩個實用搜尋流程，而非完全相等的候選數或計算預算。結果顯示更換搜尋策略本身沒有明確改變五種編碼的結論；在 TPE 下，完整表示仍有最低平均 MAE／MSE，但加入順序對 Position + Distance 的額外誤差改善不明確。
+完整消融已完成 70 個案例。下表為 150 個 held-out samples 上的案例平均值；Top-1 為 surrogate 與 CNN 的類別預測一致率，樹複雜度為平均深度與葉節點數。
 
-## 5. 初步解讀
+| Shapelet 表示 | MAE ↓ | MSE ↓ | Top-1 一致率 | 平均深度 | 平均葉數 |
+|---|---:|---:|---:|---:|---:|
+| Binary | 0.02772 | 0.004591 | 70.0% | 3.63 | 8.90 |
+| Binary + Position | 0.02624 | 0.004296 | 72.7% | 4.57 | 14.71 |
+| Binary + Distance | 0.02635 | 0.004393 | 72.7% | 4.44 | 14.56 |
+| Binary + Position + Distance | 0.02550 | 0.004164 | 74.4% | 4.91 | 16.97 |
+| Binary + Position + Distance + Order | **0.02541** | **0.004076** | **74.5%** | 4.89 | 15.96 |
 
-- 在目前 70 個案例中，加入特徵後平均 fidelity 指標較低，完整表示的平均 MAE 與 MSE 最低；TPE 與 GridSearch 的配對指標差異都小，且區間跨 0。
-- MSE 相較 MAE 更能反映少數較大的機率誤差；距離單獨加入時，其 MSE 區間跨 0，因此不應宣稱距離必然改善忠實度。
-- 順序特徵較核心的預期貢獻，是讓規則明確呈現「高峰先於低谷」等時間先後關係。TPE 下，加入順序後的 MAE／MSE 配對信賴區間跨 0，且 Top-1 未提高；尚不能宣稱順序提升了機率忠實度或整體可理解性。
-- 完整表示的平均樹深與 Binary 基準相比增加，表示 fidelity 與解釋簡潔度可能存在取捨。
+相較 Binary，完整表示的 MAE 平均降低 8.34%（配對 bootstrap 95% CI：−0.003148 至 −0.001567），MSE 降低 11.22%（95% CI：−0.000782 至 −0.000281）；兩個區間均未跨 0。Position + Distance 的 MAE 降低 8.02%（95% CI：−0.003064 至 −0.001470）。
 
-## 6. 限制與下一步
+Order 相較 Position + Distance 的平均 MAE 差為 −0.000088（95% CI：−0.000494 至 0.000268），MSE 差為 −0.000088（95% CI：−0.000310 至 0.000094）；區間都跨 0。因此本次結果支持位置與距離特徵在此資料與實驗設計下改善機率忠實度，但尚不足以證明順序特徵能額外降低誤差。順序資訊的價值應另以時間規則案例及規則使用情況評估。完整表示的樹也比 Binary 平均更深、葉節點更多，呈現忠實度與簡潔度的取捨。
 
-### 限制
+單案例原始 LASTS 與回歸樹試跑也已更新為 Bayesian 搜尋；其結果只作為流程可行性示例，不代表跨案例結論。所有最終結果、個案指標、CV 搜尋參數、圖表與執行日誌都收錄在 `results/`。
 
-1. 目前消融只涵蓋一個資料集及 70 個測試案例，不能代表完整的 7,711 筆測試資料。
-2. 局部解釋結果依賴 CNN、VAE、latent sampling、shapelet 選取與門檻設定。
-3. 目前以 MAE／MSE、Top-1 與樹複雜度評估；尚未直接量化規則能否區分相同子序列、相反順序的案例。
-4. Order 特徵是先後關係表示，不代表子序列之間或對分類結果具有因果作用。
-5. 多輸出回歸樹是 LIMETREE-inspired 原型，不等同於重現 LIMETREE 原論文實作。
-6. 新版回歸樹使用 TPE Bayesian search；原始 LASTS 分類樹保留 GridSearchCV。兩者搜尋範圍相近，但搜尋演算法與 CV 目標不同，單案例差異不能單獨歸因於樹類型。
+## 主要參考資料
 
-### 建議後續工作
-
-1. 製作配對案例：選出子序列存在狀態相同、但順序相反的樣本，並比較黑箱機率、代理預測及規則敘述。
-2. 量化順序規則的使用率、覆蓋樣本數、規則長度及命中率，檢驗解釋表達是否更具體。
-3. 增加隨機種子或測試案例數，確認 MAE／MSE 的趨勢是否穩定。
-4. 在展示結果時分開呈現 fidelity 指標與解釋性案例，避免把誤差改善直接等同於可解釋性改善。
-
-## 7. 主要參考資料
-
-- Spinnato, F., Guidotti, R., Monreale, A., Nanni, M., Pedreschi, D., & Giannotti, F. (2023). Understanding Any Time Series Classifier with a Subsequence-based Explainer. *ACM Transactions on Knowledge Discovery from Data, 18*(2), 1–34. [https://doi.org/10.1145/3624480](https://doi.org/10.1145/3624480).
+- Spinnato, F., Guidotti, R., Monreale, A., Nanni, M., Pedreschi, D., & Giannotti, F. (2023). Understanding Any Time Series Classifier with a Subsequence-based Explainer. *ACM Transactions on Knowledge Discovery from Data, 18*(2), 1–34. [DOI](https://doi.org/10.1145/3624480).
 - UCR/UEA Time Series Classification Archive. ElectricDevices dataset. [Dataset page](https://www.timeseriesclassification.com/description.php?Dataset=ElectricDevices).
-- LASTS source code: [github.com/fspinna/lasts](https://github.com/fspinna/lasts), pinned at commit `95cef75c6908f6942c7d870e5093c256eac660f6` with the local patch documented under `third_party/`.
 
-Complete BibTeX entries are in [`references/references.bib`](../references/references.bib).
-
-## 8. 主要產物
-
-- `src/`：原始 LASTS、七輸出回歸樹及五臂消融程式。
-- `results/encoding_ablation/encoding_ablation_result.json`：TPE 逐案例與彙總的 MAE／MSE 結果及配對區間。
-- `results/encoding_ablation/encoding_ablation_summary.csv`：摘要表。
-- `results/encoding_ablation/gridsearch_prior/`：原 GridSearchCV 結果與資料備份。
-- `results/encoding_ablation/search_method_comparison.csv`、`.json`：GridSearchCV 與 TPE 的逐表示配對比較、bootstrap 區間與資料一致性檢查。
-- `src/compare_search_results.py`：重現搜尋策略配對比較的程式。
-- `results/encoding_ablation/encoding_ablation_mae.png`、`encoding_ablation_mse.svg`：MAE 與 MSE 圖。
-- `results/encoding_ablation/encoding_ablation_paired_delta.svg`：MAE 配對差異圖。
-- `results/pilot/`：原始 LASTS 與多輸出回歸樹試跑產物。
-- `results/logs/`：已完成試跑的日誌。
-
-`encoding_ablation_result.json` 現在是 TPE Bayesian search 的實際結果；舊 GridSearchCV 結果已保留在 `gridsearch_prior/`，不會被重新命名成 Bayesian 結果。搜尋策略比較可用 `python src/compare_search_results.py` 重新產生。
+完整 BibTeX 條目見 [`references/references.bib`](../references/references.bib)。

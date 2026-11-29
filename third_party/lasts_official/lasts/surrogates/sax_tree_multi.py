@@ -1,5 +1,4 @@
 import numpy as np
-from sklearn.model_selection import GridSearchCV
 from sklearn.tree import DecisionTreeClassifier
 import warnings
 from joblib import dump, load
@@ -20,6 +19,10 @@ from lasts.utils import (
 )
 from lasts.plots import plot_multi_subsequence_rule
 from lasts.explanations.tree import SklearnDecisionTreeConverter, prune
+from lasts.surrogates.tree_search import (
+    DEFAULT_TREE_SEARCH_TRIALS,
+    bayesian_search_classifier,
+)
 
 
 class SaxTreeMultivariate(SaxTree):
@@ -28,11 +31,7 @@ class SaxTreeMultivariate(SaxTree):
         labels=None,
         random_state=None,
         custom_config=None,
-        decision_tree_grid_search_kwargs={
-            "min_samples_split": [0.002, 0.01, 0.05, 0.1, 0.2],
-            "min_samples_leaf": [0.001, 0.01, 0.05, 0.1, 0.2],
-            "max_depth": [None, 2, 4, 6, 8, 10, 12, 16],
-        },
+        decision_tree_search_trials=DEFAULT_TREE_SEARCH_TRIALS,
         prune_duplicate_tree_leaves=True,
         create_plotting_dictionaries=True,
         verbose=False,
@@ -40,7 +39,7 @@ class SaxTreeMultivariate(SaxTree):
 
         self.labels = labels
         self.random_state = random_state
-        self.decision_tree_grid_search_kwargs = decision_tree_grid_search_kwargs
+        self.decision_tree_search_trials = decision_tree_search_trials
         self.custom_config = custom_config
         self.create_plotting_dictionaries = create_plotting_dictionaries
         self.plotter = SaxTreeMultivariatePlotter(self)
@@ -89,17 +88,15 @@ class SaxTreeMultivariate(SaxTree):
             self.X_transformed_.append(transformer.transform(X_dim))
         self.X_transformed_ = np.concatenate(self.X_transformed_, axis=1)
 
-        clf = DecisionTreeClassifier()
-        param_grid = self.decision_tree_grid_search_kwargs
-        grid = GridSearchCV(
-            clf, param_grid=param_grid, scoring="accuracy", n_jobs=1, verbose=0
+        clf, self.tree_search_study_ = bayesian_search_classifier(
+            DecisionTreeClassifier(random_state=self.random_state),
+            self.X_transformed_,
+            y,
+            seed=0 if self.random_state is None else int(self.random_state),
+            n_trials=self.decision_tree_search_trials,
         )
-        grid.fit(self.X_transformed_, y)
-
-        clf = DecisionTreeClassifier(
-            **grid.best_params_, random_state=self.random_state
-        )
-        clf.fit(self.X_transformed_, y)
+        self.tree_search_best_params_ = dict(self.tree_search_study_.best_params)
+        self.tree_search_best_score_ = float(self.tree_search_study_.best_value)
         # prune_duplicate_leaves(clf)
         clf = prune(clf)
 

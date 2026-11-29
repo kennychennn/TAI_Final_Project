@@ -339,9 +339,9 @@ def main() -> None:
     if len(fit_idx) + len(heldout_idx) != len(X_local):
         raise ValueError("Saved fit/holdout indices do not partition the neighborhood.")
 
-    # Reuse the exact templates, threshold, neighborhoods, and split from the
-    # original LASTS baseline. The regressor uses TPE while original LASTS keeps
-    # its GridSearchCV; the search bounds align but the tuning algorithms differ.
+    # Reuse the exact templates, threshold, neighborhood, and split from the
+    # original LASTS baseline. Both tree types use the same TPE parameter bounds;
+    # their CV objectives remain appropriate to their different prediction tasks.
     shapelet_tree = ShapeletTree.load(baseline_dir, "pilot_shapelet_tree")
     X_binary = shapelet_tree.transform(X_local)
     y_target_rest = (blackbox_labels == target_index).astype(int)
@@ -443,7 +443,9 @@ def main() -> None:
             "same_fit_holdout_split": True,
             "same_shapelet_templates_and_threshold": True,
             "same_tree_search_space_bounds": True,
-            "same_tree_search_method": False,
+            "same_tree_search_method": True,
+            "same_tree_parameter_bounds": True,
+            "cv_objectives_match": False,
         },
         "local_samples": int(len(X_local)),
         "fit_samples": int(len(fit_idx)),

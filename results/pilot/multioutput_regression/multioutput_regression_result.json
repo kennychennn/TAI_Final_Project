@@ -13,13 +13,35 @@
     7
   ],
   "surrogate": "multi-output DecisionTreeRegressor (LIMETREE-inspired prototype)",
+  "tree_search_method": "Optuna TPE Bayesian optimization",
+  "tree_search_trials": 20,
+  "tree_search_space": {
+    "max_depth": {
+      "type": "integer",
+      "low": 2,
+      "high": 6
+    },
+    "min_samples_split": {
+      "type": "float",
+      "low": 0.01,
+      "high": 0.05
+    },
+    "min_samples_leaf": {
+      "type": "float",
+      "low": 0.01,
+      "high": 0.05
+    }
+  },
   "target": "black-box seven-class probability vector",
   "shapelet_encoding": "original LASTS binary presence",
   "controlled_against_original": {
     "same_local_samples": true,
     "same_fit_holdout_split": true,
     "same_shapelet_templates_and_threshold": true,
-    "same_tree_search_limits": true
+    "same_tree_search_space_bounds": true,
+    "same_tree_search_method": true,
+    "same_tree_parameter_bounds": true,
+    "cv_objectives_match": false
   },
   "local_samples": 500,
   "fit_samples": 350,
@@ -29,48 +51,48 @@
     250
   ],
   "cv_best_params": {
-    "max_depth": 2,
-    "min_samples_leaf": 0.01,
-    "min_samples_split": 0.01
+    "max_depth": 5,
+    "min_samples_split": 0.0394909187023069,
+    "min_samples_leaf": 0.010436834741496853
   },
-  "cv_mean_absolute_error": 0.008465503205644206,
-  "heldout_seven_class_probability_mae": 0.008886890248744504,
-  "heldout_seven_class_probability_rmse": 0.019231902479322896,
-  "heldout_top1_agreement": 0.62,
-  "heldout_target_probability_mae": 0.028328573037493275,
+  "cv_mean_absolute_error": 0.008452688241359375,
+  "heldout_seven_class_probability_mae": 0.008716661186545486,
+  "heldout_seven_class_probability_rmse": 0.01906601924455535,
+  "heldout_top1_agreement": 0.64,
+  "heldout_target_probability_mae": 0.027776313994101555,
   "target_rest_prediction_rule": "argmax over the seven predicted probabilities equals target class",
-  "heldout_target_rest_accuracy": 0.62,
-  "heldout_target_rest_f1": 0.5511811023622047,
-  "tree_depth": 2,
-  "tree_leaves": 4,
+  "heldout_target_rest_accuracy": 0.64,
+  "heldout_target_rest_f1": 0.5645161290322581,
+  "tree_depth": 5,
+  "tree_leaves": 9,
   "number_of_shapelets": 8,
-  "shapelet_threshold": 0.004104190273210406,
-  "factual_rule": "IF S6 is absent AND S5 is absent THEN Class 4",
+  "shapelet_threshold": 0.006168789323419332,
+  "factual_rule": "IF S0 is present AND S6 is absent AND S5 is absent AND S3 is absent THEN Class 4",
   "factual_leaf_probability_vector": [
-    0.004018035058447338,
-    0.0014934704547371477,
-    0.008067262532348012,
-    0.4691740543918407,
-    0.04190095181160785,
-    0.4533370679363291,
-    0.02200916381750969
+    0.0038992007612250745,
+    0.0015159907125052996,
+    0.007984438532730564,
+    0.47225151769816875,
+    0.04104302730411291,
+    0.4513253942131996,
+    0.021980424993671477
   ],
-  "counterfactual_rule": "IF S6 is present AND S2 is absent THEN Class 6",
+  "counterfactual_rule": "IF S0 is present AND S6 is present AND S5 is absent THEN Class 6",
   "counterfactual_leaf_probability_vector": [
-    0.003548411609760175,
-    0.0013715890449626992,
-    0.00811951959040016,
-    0.4501500149567922,
-    0.04062164208541314,
-    0.4732312520345052,
-    0.022957577308019003
+    0.0032751051670250795,
+    0.0012731592287309468,
+    0.008216326590627432,
+    0.4312400097648303,
+    0.04223600899179777,
+    0.48954155047734577,
+    0.02421783935278654
   ],
   "original_lasts_binary_tree_baseline": {
-    "heldout_target_rest_accuracy": 0.62,
-    "heldout_target_rest_f1": 0.5581395348837209,
-    "heldout_target_probability_mae": 0.09586230839853509,
+    "heldout_target_rest_accuracy": 0.6333333333333333,
+    "heldout_target_rest_f1": 0.5528455284552846,
+    "heldout_target_probability_mae": 0.07645492627326202,
     "tree_depth": 4,
-    "tree_leaves": 14
+    "tree_leaves": 10
   },
   "note": "Single-instance pilot only. This swaps the surrogate to a seven-output regression tree while holding the original LASTS binary shapelet encoding and local split fixed. It is an in-project prototype, not a claim of exact reproduction of the LIMETREE paper implementation."
 }

@@ -1,7 +1,5 @@
 import numpy as np
 from sklearn.metrics import accuracy_score
-from sklearn.model_selection import GridSearchCV
-from sklearn.tree import DecisionTreeClassifier
 from tslearn.shapelets import grabocka_params_to_shapelet_size_dict, LearningShapelets
 import warnings
 from joblib import dump, load
@@ -23,6 +21,10 @@ from lasts.plots import (
     plot_sklearn_decision_tree,
 )
 from lasts.explanations.tree import SklearnDecisionTreeConverter, prune
+from lasts.surrogates.tree_search import (
+    DEFAULT_TREE_SEARCH_TRIALS,
+    bayesian_search_shapelet_classifier,
+)
 
 
 class ShapeletTree(Surrogate):
@@ -40,11 +42,7 @@ class ShapeletTree(Surrogate):
             "weight_regularizer": 0.01,
             "max_iter": 100,
         },
-        decision_tree_grid_kwargs={
-            "min_samples_split": [0.002, 0.01, 0.05, 0.1, 0.2],
-            "min_samples_leaf": [0.001, 0.01, 0.05, 0.1, 0.2],
-            "max_depth": [None, 2, 4, 6, 8, 10, 12, 16],
-        },
+        decision_tree_search_trials=DEFAULT_TREE_SEARCH_TRIALS,
         prune_duplicate_tree_leaves=True,
     ):
         self.labels = labels
@@ -57,7 +55,7 @@ class ShapeletTree(Surrogate):
             self.tau_ = None
         self.tau_quantiles = tau_quantiles
         self.shapelet_model_kwargs = shapelet_model_kwargs
-        self.decision_tree_grid_kwargs = decision_tree_grid_kwargs
+        self.decision_tree_search_trials = decision_tree_search_trials
         self.prune_duplicate_tree_leaves = prune_duplicate_tree_leaves
         self.plotter = ShapeletTreePlotter(self)
         self.evaluator = ShapeletTreeEvaluator(self)
@@ -103,36 +101,20 @@ class ShapeletTree(Surrogate):
         X_transformed = shp_clf.transform(X)
         self.X_transformed_ = X_transformed
 
-        if self.tau is not None:
-            self.X_thresholded_ = 1 * (self.X_transformed_ < self.tau_)
-            clf = DecisionTreeClassifier()
-            param_grid = self.decision_tree_grid_kwargs
-            grid = GridSearchCV(
-                clf, param_grid=param_grid, scoring="accuracy", n_jobs=1, verbose=0
+        clf, self.tau_, self.X_thresholded_, self.tree_search_study_ = (
+            bayesian_search_shapelet_classifier(
+                self.X_transformed_,
+                y,
+                seed=0 if self.random_state is None else int(self.random_state),
+                n_trials=self.decision_tree_search_trials,
+                tau=self.tau,
+                tau_quantiles=self.tau_quantiles,
             )
-            grid.fit(self.X_thresholded_, y)
-        else:
-            grids = []
-            grids_scores = []
-            for quantile in self.tau_quantiles:
-                X_thresholded = 1 * (
-                    self.X_transformed_ < (np.quantile(self.X_transformed_, quantile))
-                )
-                clf = DecisionTreeClassifier()
-                param_grid = self.decision_tree_grid_kwargs
-                grid = GridSearchCV(
-                    clf, param_grid=param_grid, scoring="accuracy", n_jobs=1, verbose=0
-                )
-                grid.fit(X_thresholded, y)
-                grids.append(grid)
-                grids_scores.append(grid.best_score_)
-            grid = grids[np.argmax(np.array(grids_scores))]
-            best_quantile = self.tau_quantiles[np.argmax(np.array(grids_scores))]
-            self.tau_ = np.quantile(self.X_transformed_, best_quantile)
-            self.X_thresholded_ = 1 * (self.X_transformed_ < self.tau_)
-
-        clf = DecisionTreeClassifier(**grid.best_params_)
-        clf.fit(self.X_thresholded_, y)
+        )
+        self.tree_search_best_params_ = dict(
+            self.tree_search_study_.user_attrs["estimator_best_params"]
+        )
+        self.tree_search_best_score_ = float(self.tree_search_study_.best_value)
         # if self.prune_duplicate_tree_leaves:
         #     prune_duplicate_leaves(clf)  # FIXME: does it influence the .tree properties?
         if (

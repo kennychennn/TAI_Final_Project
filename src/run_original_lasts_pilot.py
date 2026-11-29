@@ -26,6 +26,11 @@ from lasts.autoencoders.variational_autoencoder import EncoderWrapper, VAE, buil
 from lasts.explainers.lasts import Lasts
 from lasts.neighgen.counter_generator import CounterGenerator
 from lasts.surrogates.shapelet_tree import ShapeletTree
+from lasts.surrogates.tree_search import (
+    DEFAULT_TREE_SEARCH_TRIALS,
+    TREE_SEARCH_METHOD,
+    TREE_SEARCH_SPACE,
+)
 from lasts.wrappers import DecoderWrapper, KerasClassifierWrapper
 from lasts.utils import choose_z
 
@@ -268,6 +273,7 @@ def main() -> None:
     parser.add_argument("--upper-threshold", type=float, default=8.0)
     parser.add_argument("--case-index", type=int, default=-1)
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--tree-search-trials", type=int, default=DEFAULT_TREE_SEARCH_TRIALS)
     args = parser.parse_args()
 
     random.seed(args.seed)
@@ -427,11 +433,7 @@ def main() -> None:
             "weight_regularizer": 0.01,
             "max_iter": 30,
         },
-        decision_tree_grid_kwargs={
-            "min_samples_split": [0.01, 0.05],
-            "min_samples_leaf": [0.01, 0.05],
-            "max_depth": [2, 4, 6],
-        },
+        decision_tree_search_trials=args.tree_search_trials,
     )
     explainer = Lasts(
         blackbox=blackbox,
@@ -515,6 +517,19 @@ def main() -> None:
         "vae_zero_baseline_mse": zero_baseline_mse,
         "seed": args.seed,
         "lasts_surrogate_label_mode": "target class vs. rest",
+        "tree_search": {
+            "method": TREE_SEARCH_METHOD,
+            "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+            "trials": int(args.tree_search_trials),
+            "tree_parameter_space": TREE_SEARCH_SPACE,
+            "threshold_quantiles": [0.3, 0.5, 0.7],
+            "cv_rule": surrogate.tree_search_study_.user_attrs["cv_rule"],
+            "best_cv_accuracy": surrogate.tree_search_best_score_,
+            "best_parameters": surrogate.tree_search_study_.best_params,
+            "selected_threshold_quantile": surrogate.tree_search_study_.user_attrs[
+                "selected_threshold_quantile"
+            ],
+        },
         "counterfactual_search_threshold": float(neighborhood.best_threshold_),
         "vae_reconstruction_objective": "sum squared error over sequence + KL divergence",
         "local_target_rest_counts": local_label_counts.astype(int).tolist(),

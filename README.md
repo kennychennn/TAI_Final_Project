@@ -26,12 +26,12 @@ See [the current research progress](docs/progress.md) for the question, method, 
 │   ├── run_original_lasts_pilot.py
 │   ├── run_multioutput_regression_pilot.py
 │   ├── run_encoding_ablation.py
-│   └── compare_search_results.py
+│   └── tree_search.py             # Bayesian regression-tree search
 ├── references/
 │   └── references.bib            # BibTeX references
 └── third_party/
-    ├── README.md                  # Upstream commit and local patch record
-    ├── lasts_official/            # Upstream LASTS checkout with one documented patch
+    ├── README.md                  # Upstream commit and local adaptation record
+    ├── lasts_official/            # Upstream LASTS with local adaptations
     └── patches/                   # Patch to reproduce the local LASTS adjustment
 ```
 
@@ -63,7 +63,7 @@ python src/run_multioutput_regression_pilot.py
 python src/run_encoding_ablation.py
 ```
 
-The ablation defaults to 10 test cases per true dataset class (70 total), 500 decoded local samples per case, a 350/150 fit/held-out split, and 20 Bayesian tree-search trials per case and encoding. Use `--help` on the script to inspect configurable run parameters. The local target is always the black-box prediction; a test case may be misclassified relative to its dataset label.
+The ablation defaults to 10 test cases per true dataset class (70 total), 500 decoded local samples per case, a 350/150 fit/held-out split, and 20 Bayesian trials for each tree search. Use `--help` on the script to inspect configurable run parameters. The local target is always the black-box prediction; a test case may be misclassified relative to its dataset label.
 
 ## Experimental protocol
 
@@ -77,7 +77,11 @@ The five representations are:
 4. Binary + position + distance.
 5. Binary + position + distance + pairwise order.
 
-For each case, all five arms share the decoded local neighborhood, fit/held-out indices, shapelet templates, presence threshold, and tree-search protocol. Shapelets and distance scales are fit using the fitting subset only. The regression-tree scripts use Optuna's TPE Bayesian sampler to minimize five-fold cross-validated MAE. The search uses 20 trials by default over `max_depth` 2–6 and `min_samples_split` / `min_samples_leaf` 0.01–0.05. MSE is an evaluation metric on the same held-out predictions, not a separate MSE-tuned model. The original LASTS classifier baseline retains its own GridSearchCV implementation for reference; therefore, the single-case tree-type comparison also differs in search algorithm and CV objective.
+All tree hyperparameter tuning uses Optuna's TPE Bayesian sampler, with 20 trials by default (8 TPE startup trials). The shared tree search space is `max_depth` ∈ {2,…,6}, `min_samples_split` ∈ [0.01, 0.05], and `min_samples_leaf` ∈ [0.01, 0.05]. The latter two are fractions of the fitting rows.
+
+The original LASTS target-vs-rest classifier and shapelet-presence threshold are tuned together. The threshold quantile is selected from {0.3, 0.5, 0.7}; each of five shuffled stratified folds estimates the threshold from its training fold, then scores classifier accuracy on its validation fold. TPE maximizes mean fold accuracy. Shapelet templates are learned on the local fitting partition before this CV and remain fixed during the folds; the held-out partition is never used in template fitting, threshold selection, or tree search.
+
+For each encoding, the multi-output regression tree predicts all seven black-box probabilities. TPE minimizes mean seven-output MAE over five shuffled KFold splits of the fitting partition; the selected tree is then refit on all fitting rows. The five encoding arms share the same fit-only shapelets, selected presence threshold, neighborhood, and fit/held-out indices. MSE is measured on the same held-out predictions as a secondary outcome, not used to select the tree.
 
 Position records where the closest match begins, scaled to the valid start range. Distance records how close the closest match is, scaled by that shapelet's fitting-set 95th percentile. Pairwise order is +1 or -1 when both shapelets are present, depending on which begins first, and 0 when either is absent or the starts tie. Order features describe precedence and do not establish causality.
 
@@ -87,22 +91,16 @@ Position records where the closest match begins, scaled to the valid start range
 - `results/pilot/multioutput_regression/`: seven-output regression-tree prototype result, fitted tree, predictions, and figure.
 - `results/encoding_ablation/encoding_ablation_result.json`: per-case metrics, aggregate MAE/MSE, paired differences, and bootstrap intervals.
 - `results/encoding_ablation/encoding_ablation_summary.csv`: compact five-arm summary.
-- `results/encoding_ablation/gridsearch_prior/`: preserved outputs from the earlier GridSearchCV run.
-- `results/encoding_ablation/search_method_comparison.csv` and `.json`: paired GridSearchCV-vs-TPE comparison, bootstrap intervals, and exact shared-data verification.
 - `results/encoding_ablation/encoding_ablation_mae.png` and `encoding_ablation_mse.svg`: mean held-out MAE and MSE plots; error bars show between-case standard deviation.
 - `results/encoding_ablation/encoding_ablation_paired_delta.svg`: paired MAE changes with 95% bootstrap confidence intervals.
 - `results/encoding_ablation/encoding_ablation_local_data.npz`: saved local series, black-box labels/probabilities, case IDs, and fit/held-out splits.
 - `results/logs/`: captured logs from the completed pilot runs.
 
-The current `encoding_ablation_result.json` and summary table contain the completed TPE Bayesian-search run. The earlier GridSearchCV results are kept separately under `gridsearch_prior/`. Recreate the paired search-method summary with:
-
-```bash
-python src/compare_search_results.py
-```
+The result JSON records the search method, search ranges, cross-validation rules, selected hyperparameters, and held-out metrics for each case.
 
 ## Third-party method provenance
 
-`third_party/lasts_official/` is based on [fspinna/lasts](https://github.com/fspinna/lasts), commit `95cef75c6908f6942c7d870e5093c256eac660f6`. It contains a local change in `lasts/neighgen/counter_generator.py` to handle binary class counts safely, cap forced-balancing attempts, and raise a clear error if both labels cannot be generated. The exact local diff is saved in `third_party/patches/lasts_counter_generator.patch`.
+`third_party/lasts_official/` is based on [fspinna/lasts](https://github.com/fspinna/lasts), commit `95cef75c6908f6942c7d870e5093c256eac660f6`. Local adaptations include a safer binary counter generator and shared TPE Bayesian search for LASTS tree surrogates. Details are recorded in [`third_party/README.md`](third_party/README.md).
 
 ## References
 

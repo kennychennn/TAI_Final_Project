@@ -502,13 +502,6 @@ def main():
         "weight_regularizer": 0.01,
         "max_iter": 30,
     }
-    # LASTS uses this small classification-tree grid to choose a binary
-    # shapelet threshold. Bayesian search below tunes the evaluated regressors.
-    tree_grid = {
-        "min_samples_split": [0.01, 0.05],
-        "min_samples_leaf": [0.01, 0.05],
-        "max_depth": [2, 4, 6],
-    }
     for number, case in enumerate(selected_cases, start=1):
         case_index = case["case_index"]
         target_index = case["target_class_index"]
@@ -546,7 +539,7 @@ def main():
             random_state=args.seed + case_index,
             tau_quantiles=[0.3, 0.5, 0.7],
             shapelet_model_kwargs=fit_shapelet_kwargs,
-            decision_tree_grid_kwargs=tree_grid,
+            decision_tree_search_trials=args.tree_search_trials,
         )
         shapelet_tree.fit(X_local[fit_idx], binary_labels[fit_idx])
         feature_sets, feature_metadata = shapelet_features(shapelet_tree, X_local, fit_idx)
@@ -574,6 +567,17 @@ def main():
                 "heldout_samples": int(len(heldout_idx)),
                 "target_rest_counts": np.bincount(binary_labels, minlength=2).astype(int).tolist(),
                 "feature_metadata": feature_metadata,
+                "shapelet_classifier_search": {
+                    "method": TREE_SEARCH_METHOD,
+                    "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+                    "trials": int(args.tree_search_trials),
+                    "best_cv_accuracy": shapelet_tree.tree_search_best_score_,
+                    "best_parameters": shapelet_tree.tree_search_study_.best_params,
+                    "selected_threshold_quantile": shapelet_tree.tree_search_study_.user_attrs[
+                        "selected_threshold_quantile"
+                    ],
+                    "selected_threshold": float(shapelet_tree.tau_),
+                },
                 "encodings": metrics,
             }
         )
@@ -664,9 +668,18 @@ def main():
         "surrogate": "multi-output DecisionTreeRegressor; identical TPE Bayesian search protocol per encoding",
         "tree_search": {
             "method": TREE_SEARCH_METHOD,
-            "objective": "minimize five-fold cross-validated MAE",
+            "objective": "minimize five-fold cross-validated seven-output probability MAE",
             "trials_per_case_per_encoding": int(args.tree_search_trials),
             "search_space": TREE_SEARCH_SPACE,
+            "cv_rule": "5-fold KFold with shuffle=True; split the 350 fitting samples only; seed = global seed + test-case index; select by mean fold MAE; refit best estimator on all 350 fitting samples",
+        },
+        "shapelet_classifier_search": {
+            "method": TREE_SEARCH_METHOD,
+            "objective": "maximize five-fold cross-validated target-vs-rest accuracy",
+            "trials_per_case": int(args.tree_search_trials),
+            "tree_parameter_space": TREE_SEARCH_SPACE,
+            "threshold_quantiles": [0.3, 0.5, 0.7],
+            "cv_rule": "5-fold StratifiedKFold with shuffle=True on the fitting partition only; each fold calculates its threshold from that fold's training distances, evaluates on its validation fold, then the selected threshold and tree are refit on all fitting samples",
         },
         "case_sampling": {
             "cases_per_class": args.cases_per_class,
@@ -679,7 +692,7 @@ def main():
             "fit_fraction": 0.7,
             "heldout_fraction": 0.3,
             "split": "stratified target-vs-rest; same split shared by all five encodings within each case",
-            "shared_controls": "same decoded neighborhood, black-box probability targets, fit/holdout indices, fit-only shapelets, and LASTS binary threshold per case",
+            "shared_controls": "same decoded neighborhood, black-box probability targets, fit/holdout indices, fit-only shapelets and threshold per case",
             "position": "best-match start divided by (series length - shapelet length), gated by presence",
             "distance": "minimum shapelet distance divided by its fit-set 95th percentile, gated by presence",
             "order": "+1 if both shapelets are present and the first starts earlier; -1 if the second starts earlier; 0 if either is absent or starts tie",

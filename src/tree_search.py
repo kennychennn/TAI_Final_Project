@@ -1,4 +1,4 @@
-"""Bayesian hyperparameter search helpers for regression-tree surrogates."""
+"""TPE Bayesian hyperparameter search helpers for LASTS surrogate trees."""
 
 from __future__ import annotations
 
@@ -8,13 +8,11 @@ import optuna
 from sklearn.base import clone
 from sklearn.model_selection import KFold, cross_val_score
 
-
-TREE_SEARCH_METHOD = "Optuna TPE Bayesian optimization"
-TREE_SEARCH_SPACE = {
-    "max_depth": {"type": "integer", "low": 2, "high": 6},
-    "min_samples_split": {"type": "float", "low": 0.01, "high": 0.05},
-    "min_samples_leaf": {"type": "float", "low": 0.01, "high": 0.05},
-}
+from lasts.surrogates.tree_search import (
+    DEFAULT_TREE_SEARCH_TRIALS,
+    TREE_SEARCH_METHOD,
+    TREE_SEARCH_SPACE,
+)
 
 
 def bayesian_search_tree(
@@ -23,7 +21,7 @@ def bayesian_search_tree(
     y,
     *,
     seed: int,
-    n_trials: int = 20,
+    n_trials: int = DEFAULT_TREE_SEARCH_TRIALS,
 ):
     """Tune a tree with five-fold CV on MAE, then refit on all fitting data."""
     if n_trials < 1:
@@ -61,4 +59,8 @@ def bayesian_search_tree(
     study.optimize(objective, n_trials=n_trials, show_progress_bar=False)
     best_estimator = clone(estimator).set_params(**study.best_params)
     best_estimator.fit(X, y)
+    study.set_user_attr(
+        "cv_rule", "5-fold KFold(shuffle=True) minimizing seven-output MAE"
+    )
+    study.set_user_attr("search_space", TREE_SEARCH_SPACE)
     return best_estimator, study
