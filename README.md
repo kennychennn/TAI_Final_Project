@@ -21,11 +21,13 @@ See [the current research progress](docs/progress.md) for the question, method, 
 │   ├── pilot/original_lasts/      # Original LASTS one-case outputs and neighborhood
 │   ├── pilot/multioutput_regression/
 │   ├── encoding_ablation/         # Five-arm results, tables, figures, saved samples
+│   ├── figures/                   # Dataset and feature illustrations
 │   └── logs/
 ├── src/
 │   ├── run_original_lasts_pilot.py
 │   ├── run_multioutput_regression_pilot.py
 │   ├── run_encoding_ablation.py
+│   ├── create_electricdevices_examples_figure.py
 │   └── tree_search.py             # Bayesian regression-tree search
 ├── references/
 │   └── references.bib            # BibTeX references
@@ -43,7 +45,19 @@ The primary fidelity measure is held-out MAE between the surrogate and the black
 
 ## Dataset
 
-The project uses the official UCR/UEA [ElectricDevices](https://www.timeseriesclassification.com/description.php?Dataset=ElectricDevices) split. Each case is a univariate series with 96 time steps and one of seven classes. The official split contains 8,926 training and 7,711 test series. All downloaded archive formats are retained under `data/raw/ElectricDevices/`; the experiments read `ElectricDevices_TRAIN.txt` and `ElectricDevices_TEST.txt`.
+The project uses the UCR/UEA [ElectricDevices benchmark](https://www.timeseriesclassification.com/description.php?Dataset=ElectricDevices). The archive lists 8,926 training series and 7,711 test series, each with 96 time steps, one dimension, and one of seven classes. The archive's source description traces the measurements to electricity-use readings from 251 households, sampled every two minutes as part of the UK's Powering the Nation study. The project uses the benchmark's 96-point representation; labels are the dataset's seven class IDs, not named appliance categories. The experiments read `ElectricDevices_TRAIN.txt` and `ElectricDevices_TEST.txt` from `data/raw/ElectricDevices/`.
+
+### Why position and distance features matter
+
+Binary shapelet encoding records only whether a series has a sufficiently close match. The examples below use one 10-point subsequence from the training split and show two kinds of information that a single 0/1 value hides:
+
+![ElectricDevices examples showing the information added by position- and distance-aware shapelet features](results/figures/electricdevices_position_distance_examples.png)
+
+In the **position** pair, training rows 8,739 and 2,783 both match the shapelet with distance 1.52, so both receive `b=1`. Their closest matches occur at opposite ends of the series (`ρ=0.00` and `ρ=1.00`). Presence alone treats them as identical; position records where the motif occurs.
+
+In the **distance** pair, rows 1,011 and 7,456 both receive `b=1` and their closest matches occur in a similar region (`ρ=0.40` and `ρ=0.48`). However, one match is exact (`d=0.00`) and the other is close to the inclusion threshold (`d=4.03`). Distance features preserve this difference in match quality.
+
+These are illustrative matches computed from the actual training series using raw Euclidean distance over every valid 10-point window. For the illustration, `τ=4.03` is the 35th percentile of minimum distances across the training split, and `b=1[d≤τ]`. This illustrative threshold is separate from the thresholds learned in the local experiments. Dataset class IDs are shown to identify rows; the example does not claim that either pair changes the CNN's prediction or establishes causality. Recreate the figure with `python src/create_electricdevices_examples_figure.py`.
 
 ## Reproduction
 
@@ -94,6 +108,7 @@ Position records where the closest match begins, scaled to the valid start range
 - `results/encoding_ablation/encoding_ablation_mae.png` and `encoding_ablation_mse.svg`: mean held-out MAE and MSE plots; error bars show between-case standard deviation.
 - `results/encoding_ablation/encoding_ablation_paired_delta.svg`: paired MAE changes with 95% bootstrap confidence intervals.
 - `results/encoding_ablation/encoding_ablation_local_data.npz`: saved local series, black-box labels/probabilities, case IDs, and fit/held-out splits.
+- `results/figures/electricdevices_position_distance_examples.png`: real-series example of information hidden by binary shapelet presence.
 - `results/logs/`: captured logs from the completed pilot runs.
 
 The result JSON records the search method, search ranges, cross-validation rules, selected hyperparameters, and held-out metrics for each case.
