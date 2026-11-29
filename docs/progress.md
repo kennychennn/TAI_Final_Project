@@ -24,7 +24,7 @@
 
 消融實驗固定使用多輸出 `DecisionTreeRegressor` 預測七類黑箱機率，使用相同的交叉驗證與樹參數搜尋流程。每個案例共用同一批 fit-only shapelet 模板、存在門檻與距離尺度；距離尺度以 fitting samples 的第 95 百分位數估計。
 
-目前預設隨機種子為 17；CNN 最多訓練 25 epochs、VAE 最多 100 epochs，latent dimension 為 8。代理樹以五折交叉驗證選參數：`min_samples_split ∈ {0.01, 0.05}`、`min_samples_leaf ∈ {0.01, 0.05}`、`max_depth ∈ {2, 4, 6}`，選擇準則為 MAE。配對 bootstrap 以案例為單位重抽 10,000 次。
+目前預設隨機種子為 17；CNN 最多訓練 25 epochs、VAE 最多 100 epochs，latent dimension 為 8。回歸樹改以 Optuna 的 TPE Bayesian search 調參：每個案例、每種表示預設搜尋 20 組參數，透過五折交叉驗證最小化 MAE；搜尋範圍為 `max_depth ∈ [2, 6]`、`min_samples_split ∈ [0.01, 0.05]`、`min_samples_leaf ∈ [0.01, 0.05]`。原始 LASTS 分類樹仍保留其 GridSearchCV，作為原方法基準。配對 bootstrap 以案例為單位重抽 10,000 次。
 
 比較五種表示：
 
@@ -51,10 +51,11 @@
 - 完成 70 個案例、五種表示的消融實驗。
 - 加入逐案例與彙總 MSE、配對 MSE 差異與信賴區間；目前已保存的逐案例 RMSE 可平方還原 MSE，更新後的程式會在新執行時直接計算 MSE。
 - 將資料、程式、第三方原始碼、實驗輸出與文件整理至標準研究目錄。執行方式與檔案說明見 [`README.md`](../README.md)。
+- 將回歸樹的超參數搜尋改為 Optuna TPE Bayesian search，包含單案例多輸出回歸樹與五種表示消融程式；已保存的結果尚未以新搜尋流程重跑。
 
 ## 4. 初步結果
 
-以下 MAE／MSE 為 70 個案例的平均留出誤差；Top-1 為代理樹與黑箱預測類別的一致率。樹深與葉節點數是平均值。
+以下 MAE／MSE 為先前 GridSearchCV 執行所得的 70 個案例平均留出誤差，**不是 Bayesian search 的結果**；Top-1 為代理樹與黑箱預測類別的一致率。樹深與葉節點數是平均值。程式已更新為 TPE 搜尋；須重新執行消融後，才能報告新搜尋結果。
 
 | 子序列表示 | MAE ↓ | MSE ↓ | Top-1 一致率 | 平均深度 | 平均葉數 | MSE 相對 Binary |
 |---|---:|---:|---:|---:|---:|---:|
@@ -84,6 +85,7 @@
 3. 目前以 MAE／MSE、Top-1 與樹複雜度評估；尚未直接量化規則能否區分相同子序列、相反順序的案例。
 4. Order 特徵是先後關係表示，不代表子序列之間或對分類結果具有因果作用。
 5. 多輸出回歸樹是 LIMETREE-inspired 原型，不等同於重現 LIMETREE 原論文實作。
+6. 新版回歸樹使用 TPE Bayesian search；原始 LASTS 分類樹保留 GridSearchCV。兩者搜尋範圍相近，但搜尋演算法與 CV 目標不同，單案例差異不能單獨歸因於樹類型。
 
 ### 建議後續工作
 

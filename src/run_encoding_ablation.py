@@ -18,7 +18,7 @@ import joblib
 import numpy as np
 import tensorflow as tf
 from sklearn.metrics import accuracy_score, f1_score, mean_absolute_error, mean_squared_error
-from sklearn.model_selection import GridSearchCV, KFold, train_test_split
+from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor
 
 import run_original_lasts_pilot as pilot
@@ -31,6 +31,7 @@ from lasts.neighgen.counter_generator import CounterGenerator
 from lasts.surrogates.shapelet_tree import ShapeletTree
 from lasts.wrappers import DecoderWrapper
 from lasts.utils import choose_z
+from tree_search import TREE_SEARCH_METHOD, TREE_SEARCH_SPACE, bayesian_search_tree
 
 
 ENCODING_ORDER = [
@@ -239,20 +240,14 @@ def shapelet_features(shapelet_tree, X_local, fit_idx):
 
 
 def fit_and_evaluate(feature_matrix, fit_idx, heldout_idx, probabilities,
-                     blackbox_labels, target_index, seed):
-    grid = GridSearchCV(
+                     blackbox_labels, target_index, seed, tree_search_trials):
+    tree, study = bayesian_search_tree(
         DecisionTreeRegressor(random_state=seed),
-        param_grid={
-            "min_samples_split": [0.01, 0.05],
-            "min_samples_leaf": [0.01, 0.05],
-            "max_depth": [2, 4, 6],
-        },
-        scoring="neg_mean_absolute_error",
-        cv=KFold(n_splits=5, shuffle=True, random_state=seed),
-        n_jobs=1,
+        feature_matrix[fit_idx],
+        probabilities[fit_idx],
+        seed=seed,
+        n_trials=tree_search_trials,
     )
-    grid.fit(feature_matrix[fit_idx], probabilities[fit_idx])
-    tree = grid.best_estimator_
     prediction = tree.predict(feature_matrix[heldout_idx])
     truth = probabilities[heldout_idx]
     pred_classes = np.argmax(prediction, axis=1)
@@ -269,8 +264,10 @@ def fit_and_evaluate(feature_matrix, fit_idx, heldout_idx, probabilities,
         ),
         "heldout_target_rest_accuracy": float(accuracy_score(target_rest_true, target_rest_pred)),
         "heldout_target_rest_f1": float(f1_score(target_rest_true, target_rest_pred, zero_division=0)),
-        "cv_mean_absolute_error": float(-grid.best_score_),
-        "best_params": grid.best_params_,
+        "cv_mean_absolute_error": float(study.best_value),
+        "best_params": study.best_params,
+        "search_method": TREE_SEARCH_METHOD,
+        "search_trials": int(tree_search_trials),
         "tree_depth": int(tree.get_depth()),
         "tree_leaves": int(tree.get_n_leaves()),
         "feature_count": int(feature_matrix.shape[1]),
@@ -479,6 +476,7 @@ def main():
     parser.add_argument("--vae-epochs", type=int, default=100)
     parser.add_argument("--latent-dim", type=int, default=8)
     parser.add_argument("--upper-threshold", type=float, default=8.0)
+    parser.add_argument("--tree-search-trials", type=int, default=20)
     args = parser.parse_args()
 
     random.seed(args.seed)
@@ -504,12 +502,6 @@ def main():
         "weight_regularizer": 0.01,
         "max_iter": 30,
     }
-    tree_grid = {
-        "min_samples_split": [0.01, 0.05],
-        "min_samples_leaf": [0.01, 0.05],
-        "max_depth": [2, 4, 6],
-    }
-
     for number, case in enumerate(selected_cases, start=1):
         case_index = case["case_index"]
         target_index = case["target_class_index"]
@@ -562,6 +554,7 @@ def main():
                 blackbox_labels,
                 target_index,
                 args.seed + case_index,
+                args.tree_search_trials,
             )
         case_results.append(
             {
@@ -661,7 +654,13 @@ def main():
         "status": "completed",
         "dataset": "ElectricDevices",
         "blackbox": "1D CNN; one fit for all cases and encoding arms",
-        "surrogate": "multi-output DecisionTreeRegressor; identical grid/search protocol per encoding",
+        "surrogate": "multi-output DecisionTreeRegressor; identical TPE Bayesian search protocol per encoding",
+        "tree_search": {
+            "method": TREE_SEARCH_METHOD,
+            "objective": "minimize five-fold cross-validated MAE",
+            "trials_per_case_per_encoding": int(args.tree_search_trials),
+            "search_space": TREE_SEARCH_SPACE,
+        },
         "case_sampling": {
             "cases_per_class": args.cases_per_class,
             "number_of_cases": len(case_results),

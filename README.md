@@ -46,7 +46,7 @@ The project uses the official UCR/UEA [ElectricDevices](https://www.timeseriescl
 
 ## Reproduction
 
-The pinned dependency file targets Python 3.9 on Apple Silicon macOS.
+The pinned dependency file targets Python 3.9 on Apple Silicon macOS. It pins Optuna 4.5.0 for the Bayesian tree search; newer Optuna releases require newer Python versions.
 
 ```bash
 python3.9 -m venv .venv
@@ -62,7 +62,7 @@ python src/run_multioutput_regression_pilot.py
 python src/run_encoding_ablation.py
 ```
 
-The ablation defaults to 10 test cases per true dataset class (70 total), 500 decoded local samples per case, and a 350/150 fit/held-out split. Use `--help` on the script to inspect configurable run parameters. The local target is always the black-box prediction; a test case may be misclassified relative to its dataset label.
+The ablation defaults to 10 test cases per true dataset class (70 total), 500 decoded local samples per case, a 350/150 fit/held-out split, and 20 Bayesian tree-search trials per case and encoding. Use `--help` on the script to inspect configurable run parameters. The local target is always the black-box prediction; a test case may be misclassified relative to its dataset label.
 
 ## Experimental protocol
 
@@ -76,7 +76,7 @@ The five representations are:
 4. Binary + position + distance.
 5. Binary + position + distance + pairwise order.
 
-For each case, all five arms share the decoded local neighborhood, fit/held-out indices, shapelet templates, presence threshold, and tree-search protocol. Shapelets and distance scales are fit using the fitting subset only. Tree hyperparameters are selected by five-fold cross-validation on MAE; MSE is an evaluation metric on the same held-out predictions, not a separate MSE-tuned model.
+For each case, all five arms share the decoded local neighborhood, fit/held-out indices, shapelet templates, presence threshold, and tree-search protocol. Shapelets and distance scales are fit using the fitting subset only. The regression-tree scripts use Optuna's TPE Bayesian sampler to minimize five-fold cross-validated MAE. The search uses 20 trials by default over `max_depth` 2–6 and `min_samples_split` / `min_samples_leaf` 0.01–0.05. MSE is an evaluation metric on the same held-out predictions, not a separate MSE-tuned model. The original LASTS classifier baseline retains its own GridSearchCV implementation for reference; therefore, the single-case tree-type comparison also differs in search algorithm and CV objective.
 
 Position records where the closest match begins, scaled to the valid start range. Distance records how close the closest match is, scaled by that shapelet's fitting-set 95th percentile. Pairwise order is +1 or -1 when both shapelets are present, depending on which begins first, and 0 when either is absent or the starts tie. Order features describe precedence and do not establish causality.
 
@@ -92,6 +92,8 @@ Position records where the closest match begins, scaled to the valid start range
 - `results/logs/`: captured logs from the completed pilot runs.
 
 In the current stored ablation, per-case MSE was recovered from the saved RMSE as `MSE = RMSE^2`, which is numerically equivalent up to floating-point precision. The updated script computes MSE directly on future runs.
+
+The checked-in pilot and ablation result files were generated before the TPE search change, using GridSearchCV. Re-run the scripts before reporting results as Bayesian-search results; the saved numbers are retained as the prior run, not relabeled.
 
 ## Third-party method provenance
 

@@ -14,7 +14,6 @@ os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/electricdevices_mpl")
 import joblib
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, mean_absolute_error, mean_squared_error
-from sklearn.model_selection import GridSearchCV, KFold
 from sklearn.tree import DecisionTreeRegressor
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -22,6 +21,7 @@ LASTS_REPO = PROJECT_DIR / "third_party" / "lasts_official"
 sys.path.insert(0, str(LASTS_REPO))
 
 from lasts.surrogates.shapelet_tree import ShapeletTree
+from tree_search import TREE_SEARCH_METHOD, TREE_SEARCH_SPACE, bayesian_search_tree
 
 
 def leaf_paths(regressor: DecisionTreeRegressor):
@@ -313,6 +313,7 @@ def save_figure(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--tree-search-trials", type=int, default=20)
     args = parser.parse_args()
 
     baseline_dir = PROJECT_DIR / "results" / "pilot" / "original_lasts"
@@ -339,25 +340,19 @@ def main() -> None:
         raise ValueError("Saved fit/holdout indices do not partition the neighborhood.")
 
     # Reuse the exact templates, threshold, neighborhoods, and split from the
-    # original LASTS baseline. The controlled change is the surrogate target/tree.
+    # original LASTS baseline. The regressor uses TPE while original LASTS keeps
+    # its GridSearchCV; the search bounds align but the tuning algorithms differ.
     shapelet_tree = ShapeletTree.load(baseline_dir, "pilot_shapelet_tree")
     X_binary = shapelet_tree.transform(X_local)
     y_target_rest = (blackbox_labels == target_index).astype(int)
 
-    cv = KFold(n_splits=5, shuffle=True, random_state=args.seed)
-    grid = GridSearchCV(
+    regressor, tree_study = bayesian_search_tree(
         DecisionTreeRegressor(random_state=args.seed),
-        param_grid={
-            "min_samples_split": [0.01, 0.05],
-            "min_samples_leaf": [0.01, 0.05],
-            "max_depth": [2, 4, 6],
-        },
-        scoring="neg_mean_absolute_error",
-        cv=cv,
-        n_jobs=1,
+        X_binary[fit_idx],
+        blackbox_probabilities[fit_idx],
+        seed=args.seed,
+        n_trials=args.tree_search_trials,
     )
-    grid.fit(X_binary[fit_idx], blackbox_probabilities[fit_idx])
-    regressor = grid.best_estimator_
     predicted_probabilities = regressor.predict(X_binary[heldout_idx])
     true_probabilities = blackbox_probabilities[heldout_idx]
 
@@ -438,13 +433,17 @@ def main() -> None:
         "target_class": target_class,
         "class_labels_in_output_order": class_labels,
         "surrogate": "multi-output DecisionTreeRegressor (LIMETREE-inspired prototype)",
+        "tree_search_method": TREE_SEARCH_METHOD,
+        "tree_search_trials": int(args.tree_search_trials),
+        "tree_search_space": TREE_SEARCH_SPACE,
         "target": "black-box seven-class probability vector",
         "shapelet_encoding": "original LASTS binary presence",
         "controlled_against_original": {
             "same_local_samples": True,
             "same_fit_holdout_split": True,
             "same_shapelet_templates_and_threshold": True,
-            "same_tree_search_limits": True,
+            "same_tree_search_space_bounds": True,
+            "same_tree_search_method": False,
         },
         "local_samples": int(len(X_local)),
         "fit_samples": int(len(fit_idx)),
@@ -452,8 +451,8 @@ def main() -> None:
         "target_rest_sample_counts": np.bincount(
             y_target_rest, minlength=2
         ).astype(int).tolist(),
-        "cv_best_params": grid.best_params_,
-        "cv_mean_absolute_error": float(-grid.best_score_),
+        "cv_best_params": tree_study.best_params,
+        "cv_mean_absolute_error": float(tree_study.best_value),
         "heldout_seven_class_probability_mae": seven_class_mae,
         "heldout_seven_class_probability_rmse": seven_class_rmse,
         "heldout_top1_agreement": top1_agreement,
