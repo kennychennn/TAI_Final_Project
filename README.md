@@ -57,7 +57,7 @@ In the **position** pair, training rows 8,739 and 2,783 both match the shapelet 
 
 In the **distance** pair, rows 1,011 and 7,456 both receive `b=1` and their closest matches occur in a similar region (`ρ=0.40` and `ρ=0.48`). However, one match is exact (`d=0.00`) and the other is close to the inclusion threshold (`d=4.03`). Distance features preserve this difference in match quality.
 
-These are illustrative matches computed from the actual training series using raw Euclidean distance over every valid 10-point window. For the illustration, `τ=4.03` is the 35th percentile of minimum distances across the training split, and `b=1[d≤τ]`. This illustrative threshold is separate from the thresholds learned in the local experiments. Dataset class IDs are shown to identify rows; the example does not claim that either pair changes the CNN's prediction or establishes causality. Recreate the figure with `python src/create_electricdevices_examples_figure.py`.
+These are illustrative matches computed from the actual training series using raw Euclidean distance over every valid 10-point window. For the illustration, `τ=4.03` is the 35th percentile of minimum distances across the training split, and `b=1[d≤τ]`. This illustrative threshold is separate from the thresholds learned in the local experiments. Dataset class IDs are shown to identify rows; the example does not claim that either pair changes the CNN's prediction or establishes causality. Recreate the figure with `python src/create_electricdevices_examples_figure.py`. The figure's template is a literal 10-point window from row 1,011 for visual demonstration; the experiment instead learns shapelet templates from each case's fitting local samples, so they need not be verbatim slices from a series.
 
 ## Reproduction
 
@@ -82,6 +82,37 @@ The ablation defaults to 10 test cases per true dataset class (70 total), 500 de
 ## Experimental protocol
 
 A one-dimensional CNN is the black-box classifier. LASTS uses a VAE latent neighborhood generator to produce local samples around a selected test series. The ablation fits one multi-output regression tree for each representation, predicting all seven black-box class probabilities.
+
+### Shapelet learning and feature construction
+
+For each selected test case, the local neighborhood contains 500 decoded series of length 96. We split these rows into a fitting set and a held-out set. A supervised `tslearn.shapelets.LearningShapelets` model is fitted on the fitting rows using their black-box target-vs-rest labels. The Grabocka heuristic (`l=0.1`, `r=2`, `n_shapelets_per_size="heuristic"`) determines the number and lengths of shapelets; the templates are optimized with SGD (`weight_regularizer=0.01`, `max_iter=30`). Thus, experimental shapelets are learned templates, not necessarily literal 10-point excerpts. The literal 10-point excerpt in the dataset figure is only an illustration.
+
+For a local series `X_i` and learned shapelet `S_j` of length `L_j`, the shapelet model compares the template with valid windows of `X_i`. It returns the minimum matching distance and the start index of that best-matching window:
+
+$
+d_{ij}=\min_t D(S_j, X_i[t:t+L_j-1]), \qquad
+t^*_{ij}=\arg\min_t D(S_j, X_i[t:t+L_j-1]).
+$
+
+For a 96-step series and a 10-step shapelet, this means scanning 87 windows. The experiment uses the same fit-learned templates to transform all local rows. A presence threshold `τ` is selected from distance quantiles `{0.3, 0.5, 0.7}` by five-fold cross-validation on the fitting rows; the search maximizes target-vs-rest accuracy. Presence is encoded as `b_ij = 1[d_ij < τ]` (the implementation uses a strict `<`).
+
+Two additional continuous values are computed for each shapelet:
+
+- **Position:** `ρ_ij = clip(t*_ij / (T − L_j), 0, 1)`, where `t*` is zero-based. A value near 0 means the best match starts near the beginning; a value near 1 means it starts near the last valid position.
+- **Distance:** `d̄_ij = d_ij / (q^fit_{0.95,j} + 10^{-8})`, where `q^fit_{0.95,j}` is the 95th percentile of shapelet `j`'s distances on fitting rows. Lower values mean closer matches.
+
+Position and distance are gated by presence: `b_ij ρ_ij` and `b_ij d̄_ij` are set to zero when `b_ij = 0`. For `J` shapelets, the tree receives the concatenated feature vectors:
+
+$
+\begin{aligned}
+\text{Binary:} &\quad (b_{i1},\ldots,b_{iJ}),\\
+\text{Binary + Position:} &\quad (b_{i1},\ldots,b_{iJ},\ b_{i1}\rho_{i1},\ldots,b_{iJ}\rho_{iJ}),\\
+\text{Binary + Distance:} &\quad (b_{i1},\ldots,b_{iJ},\ b_{i1}\bar d_{i1},\ldots,b_{iJ}\bar d_{iJ}),\\
+\text{Binary + Position + Distance:} &\quad (b,\ b\rho,\ b\bar d).
+\end{aligned}
+$
+
+The regression tree is trained on these encoded fitting rows to approximate the black box's seven-class probability vectors. Held-out local rows are transformed with the same fixed templates, threshold, and fit-derived distance scales before fidelity is measured. To obtain a rule for the original query series, it must also be passed through this same feature transform and routed through the fitted tree.
 
 The five representations are:
 
