@@ -110,7 +110,7 @@ Binary + Distance:                [b_i1, ..., b_iJ, b_i1*dbar_i1, ..., b_iJ*dbar
 Binary + Position + Distance:     [b, b*rho, b*dbar]
 ```
 
-The regression tree is trained on these encoded fitting rows to approximate the black box's seven-class probability vectors. Held-out local rows are transformed with the same fixed templates, threshold, and fit-derived distance scales before fidelity is measured. To obtain a rule for the original query series, it must also be passed through this same feature transform and routed through the fitted tree.
+The regression tree is trained on these encoded fitting rows to approximate the black box's seven-class probability vectors. Held-out local rows are transformed with the same fixed templates, threshold, and fit-derived distance scales before fidelity is measured. The pilot's reported MAE is over these held-out decoded neighborhood rows. A point-specific rule for the original query series additionally requires encoding that series with the same fixed transform and routing it through the fitted tree.
 
 The five representations are:
 
