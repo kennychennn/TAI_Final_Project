@@ -89,10 +89,10 @@ For each selected test case, the local neighborhood contains 500 decoded series 
 
 For a local series `X_i` and learned shapelet `S_j` of length `L_j`, the shapelet model compares the template with valid windows of `X_i`. It returns the minimum matching distance and the start index of that best-matching window:
 
-$
-d_{ij}=\min_t D(S_j, X_i[t:t+L_j-1]), \qquad
-t^*_{ij}=\arg\min_t D(S_j, X_i[t:t+L_j-1]).
-$
+```text
+d_ij  = min_t D(S_j, X_i[t : t + L_j - 1])
+t*_ij = argmin_t D(S_j, X_i[t : t + L_j - 1])
+```
 
 For a 96-step series and a 10-step shapelet, this means scanning 87 windows. The experiment uses the same fit-learned templates to transform all local rows. A presence threshold `τ` is selected from distance quantiles `{0.3, 0.5, 0.7}` by five-fold cross-validation on the fitting rows; the search maximizes target-vs-rest accuracy. Presence is encoded as `b_ij = 1[d_ij < τ]` (the implementation uses a strict `<`).
 
@@ -103,14 +103,12 @@ Two additional continuous values are computed for each shapelet:
 
 Position and distance are gated by presence: `b_ij ρ_ij` and `b_ij d̄_ij` are set to zero when `b_ij = 0`. For `J` shapelets, the tree receives the concatenated feature vectors:
 
-$
-\begin{aligned}
-\text{Binary:} &\quad (b_{i1},\ldots,b_{iJ}),\\
-\text{Binary + Position:} &\quad (b_{i1},\ldots,b_{iJ},\ b_{i1}\rho_{i1},\ldots,b_{iJ}\rho_{iJ}),\\
-\text{Binary + Distance:} &\quad (b_{i1},\ldots,b_{iJ},\ b_{i1}\bar d_{i1},\ldots,b_{iJ}\bar d_{iJ}),\\
-\text{Binary + Position + Distance:} &\quad (b,\ b\rho,\ b\bar d).
-\end{aligned}
-$
+```text
+Binary:                           [b_i1, ..., b_iJ]
+Binary + Position:                [b_i1, ..., b_iJ, b_i1*rho_i1, ..., b_iJ*rho_iJ]
+Binary + Distance:                [b_i1, ..., b_iJ, b_i1*dbar_i1, ..., b_iJ*dbar_iJ]
+Binary + Position + Distance:     [b, b*rho, b*dbar]
+```
 
 The regression tree is trained on these encoded fitting rows to approximate the black box's seven-class probability vectors. Held-out local rows are transformed with the same fixed templates, threshold, and fit-derived distance scales before fidelity is measured. To obtain a rule for the original query series, it must also be passed through this same feature transform and routed through the fitted tree.
 
